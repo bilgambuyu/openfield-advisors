@@ -41,7 +41,7 @@ const TOPICS = [
  { weight: 3, words: 'start a project, new project, hire you, work with you, brief, get started, begin', text: 'Send us a short brief. We will reply with questions, ideas and an honest view of whether we can help.', links: [START] },
  { weight: 2, words: 'article, articles, insights, blog, tips, advice', text: 'Our Insights page has short, practical reads on communication.', links: [['Read the insights', '#insights']] },
  { weight: 4, words: 'are you a robot, are you a bot, are you ai, are you human, chatbot, your name, who is porter, porter', text: () => `I am ${CHAT.name}, an automated assistant. My answers come from this website. For anything else, our team can help.`, links: [['Contact the team', '#contact']] },
- { weight: 4, words: 'privacy, my data, store my, gdpr', text: 'This chat runs in your browser. What you type here is not sent to us or saved.', links: [['Contact the team', '#contact']] },
+ { weight: 4, words: 'privacy, my data, store my, gdpr', text: 'Your question is sent securely to our AI provider to generate a reply. The site does not save a chat transcript after your session.', links: [['Contact the team', '#contact']] },
  { weight: 1, words: 'hello, hi, hey, good morning, good afternoon, good evening, bonjour', text: 'Hello. Ask me about our services, prices or how we work.', chips: 'start' },
  { weight: 1, words: 'thanks, thank you, great, perfect, ok thanks, bye, goodbye', text: 'You are welcome. Anything else you would like to know?', chips: 'start' },
  ...SERVICES.map(service)

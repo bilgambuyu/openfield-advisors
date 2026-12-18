@@ -1,4 +1,4 @@
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const MODEL = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
 
 const SYSTEM = `You are Porter, the helpful website assistant for Openfield Advisors.
 Answer only using the website facts below. Do not invent prices, clients, results, availability, contact details, or services.
@@ -25,7 +25,8 @@ const json = (status, body) => ({ statusCode: status, headers: { 'Content-Type':
 
 exports.handler = async event => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
-  if (!process.env.GEMINI_API_KEY) return json(503, { error: 'AI assistant is not configured' });
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return json(503, { error: 'AI assistant is not configured' });
 
   let input;
   try { input = JSON.parse(event.body || '{}'); } catch { return json(400, { error: 'Invalid request' }); }
@@ -34,18 +35,24 @@ exports.handler = async event => {
 
   const history = Array.isArray(input.history) ? input.history.slice(-8).filter(item => item && ['user', 'model'].includes(item.role) && typeof item.text === 'string').map(item => ({ role: item.role, parts: [{ text: item.text.slice(0, 1200) }] })) : [];
   const contents = [...history, { role: 'user', parts: [{ text: message }] }];
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || MODEL)}:generateContent`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`;
 
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { maxOutputTokens: 350 } })
     });
     const data = await response.json();
-    if (!response.ok) return json(502, { error: 'Gemini request failed' });
+    if (!response.ok) {
+      console.error('Gemini request failed', { status: response.status, model: MODEL, message: data?.error?.message || 'Unknown Gemini API error' });
+      return json(502, { error: 'Gemini request failed' });
+    }
     const answer = data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
     if (!answer) return json(502, { error: 'Gemini returned no answer' });
     return json(200, { answer });
-  } catch { return json(502, { error: 'Gemini request failed' }); }
+  } catch (error) {
+    console.error('Gemini request error', { model: MODEL, message: error?.message || 'Unknown request error' });
+    return json(502, { error: 'Gemini request failed' });
+  }
 };
