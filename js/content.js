@@ -7,7 +7,7 @@ const CONFIG = {
   phone: "+43 688 6469 7117",
   hours: "Monday to Friday, 9:00 to 18:00",
   place: "Working remotely and on site, worldwide",
-  formEndpoint: "",                     // e.g. a Formspree URL. Empty = visitors copy their brief instead
+  formEndpoint: "https://formspree.io/f/xrpkaydl",                     // e.g. a Formspree URL. Empty = visitors copy their brief instead
   newsletterEndpoint: "",
   // full profile addresses, e.g. "https://www.instagram.com/yourname/". An empty one shows its icon without a link
   social: { Instagram: "", X: "", Facebook: "", LinkedIn: "" },

@@ -86,12 +86,12 @@ faq: () => `${inner('Frequently asked questions','Cost, scope and what it is lik
 ${FAQS.map((g,i)=>`<section class="band ${i%2?'pale':''}" style="padding-block:clamp(40px,6vw,80px)"><div class="wrap two" style="align-items:start"><h2>${g.g}</h2><div>${faqs(g.q)}</div></div></section>`).join('')}${cta()}`,
 
 contact: () => `${inner('Start a project','Tell us the basics. We will come back with questions and next steps.','expect')}
-<section class="band"><div class="wrap two" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><form class="f" id="brief" novalidate>
+<section class="band"><div class="wrap two" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><form class="f" id="brief" ${CONFIG.formEndpoint?`action="${CONFIG.formEndpoint}"`:''} method="POST" novalidate>
 <fieldset class="pick full"><legend>What do you need?</legend><div>${NEEDS.map(([t],i)=>`<label><input type="checkbox" id="cneed${i}" data-need="${i}" ${picked.has(i)?'checked':''}>${t}</label>`).join('')}</div></fieldset>
 <label class="l">Name<input id="fName" name="name" autocomplete="name" required></label><label class="l">Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
 <label class="l">Organisation (optional)<input id="fOrg" name="organisation" autocomplete="organization"></label><label class="l">When do you need it?<select id="fWhen" name="timing"><option>No fixed date</option><option>Within a month</option><option>In one to three months</option><option>Later this year or next</option></select></label>
 <label class="l full">About the project<textarea id="fMsg" name="message" required placeholder="What is it, who is it for, and what should change as a result?"></textarea></label>
-<div class="full btns" style="align-items:center"><button class="btn">Send brief</button><span class="err" id="fErr" role="alert"></span></div></form>
+<div class="full btns" style="align-items:center"><button class="btn" type="submit">Send brief</button><span class="err" id="fErr" role="alert"></span></div></form>
 <div class="ways3"><div class="photo" style="max-width:420px">${im('funding','Two people talking over coffee')}</div><div><h3>Email</h3><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></div><div><h3>Phone</h3><p>${CONFIG.phone}<br><span class="muted">${CONFIG.hours}</span></p></div><div><h3>Where we work</h3><p>${CONFIG.place}</p></div><div><h3>Follow us</h3>${socialLinks()}</div></div></div></section>`
 };
 
@@ -160,7 +160,7 @@ document.addEventListener('submit',async e=>{
   if(bad.length){$('#fErr').textContent='Add your '+bad.map(b=>({fName:'name',fEmail:'full email address',fMsg:'project description'})[b.id]).join(', ')+'.';bad[0].focus();return} $('#fErr').textContent='';
   const d=Object.fromEntries(new FormData(f)); d.needs=[...picked].map(i=>NEEDS[i][0]);
   const txt=`Project brief for Openfield Advisors\n\nNeeds: ${d.needs.join('; ')||'Not specified'}\nTiming: ${d.timing}\n\n${d.message}\n\n${d.name}${d.organisation?', '+d.organisation:''}\n${d.email}`;
-  if(CONFIG.formEndpoint){ const b=$('.btn',f); b.disabled=true; b.textContent='Sending'; try{const r=await fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;f.innerHTML='<div class="done" role="status"><h3>Brief sent</h3><p>We will reply to '+esc(d.email)+'.</p></div>';picked.clear();}catch{b.disabled=false;b.textContent='Send brief';$('#fErr').textContent='The brief was not sent. Check your connection and try again, or email '+CONFIG.email+'.'} }
+  if(CONFIG.formEndpoint){ const body=new FormData(f); body.append('needs',d.needs.join('; ')||'Not specified'); body.append('_subject',`New project brief from ${d.name}`); const b=$('.btn',f); b.disabled=true; b.textContent='Sending'; try{const r=await fetch(f.action,{method:f.method,headers:{Accept:'application/json'},body});if(!r.ok)throw 0;f.innerHTML='<div class="done" role="status"><h3>Brief sent</h3><p>We will reply to '+esc(d.email)+'.</p></div>';picked.clear();}catch{b.disabled=false;b.textContent='Send brief';$('#fErr').textContent='The brief was not sent. Check your connection and try again, or email '+CONFIG.email+'.'} }
   else { f.innerHTML=`<div class="done" role="status"><h3>Your brief is ready to email</h3><p>This form is not connected to an inbox yet, so nothing was sent. Copy the brief and email it to ${CONFIG.email}.</p><pre id="briefText">${esc(txt)}</pre><button type="button" class="btn" id="copyBrief">Copy brief</button></div>`; $('.done').scrollIntoView({block:'center'}); }
  }
 });
