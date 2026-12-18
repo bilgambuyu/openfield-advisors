@@ -9,7 +9,8 @@ const CONFIG = {
   place: "Working remotely and on site, worldwide",
   formEndpoint: "",                     // e.g. a Formspree URL. Empty = visitors copy their brief instead
   newsletterEndpoint: "",
-  social: { LinkedIn: "", Instagram: "", YouTube: "" },   // add URLs; empty ones stay hidden
+  // full profile addresses, e.g. "https://www.instagram.com/yourname/". An empty one shows its icon without a link
+  social: { Instagram: "", X: "", Facebook: "", LinkedIn: "" },
   reelVideo: ""                         // e.g. "img/reel.mp4". Empty = the stills reel plays
 };
 

@@ -287,3 +287,9 @@ summary::after{width:8px;height:30px;margin-right:16px;border-radius:0;clip-path
 #chat .bot,#chat .me{animation:up .35s var(--ease)}#chat .bot{animation-delay:.12s;animation-fill-mode:backwards}.moving #chatBtn{animation:up .6s var(--ease) 1.2s backwards}
 @media(prefers-reduced-motion:reduce){.m,.m *{opacity:1!important;translate:none!important;scale:none!important;clip-path:none!important;transform:none}}
 @media print{.m,.m *{opacity:1!important;clip-path:none!important;translate:none!important}}
+
+/* Social icons */
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.social li{padding:0!important}
+.social a,.social span{display:grid!important;place-items:center;width:46px;height:46px;padding:0!important;border-radius:4px;background:var(--mid);color:#fff!important;transition:background-color .2s,color .2s,translate .25s var(--ease)}
+footer .social a,footer .social span{background:#ffffff1f}.social svg{width:21px;height:21px;fill:currentColor}
+.social a:hover{background:var(--sun);color:var(--mid)!important;translate:0 -3px}
