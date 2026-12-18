@@ -29,7 +29,9 @@ const tri = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 2
 const sun = k => `<div class="hp">${im(k)}</div>`;
 const cta = () => `<section class="cta"><div class="wrap"><div class="c"><h2>Tell us what you are working on</h2><p>A short description is enough. We will reply with questions, ideas and an honest view of whether we can help.</p><a class="btn" href="#contact">Start a project</a></div><div class="hp">${im('contact')}</div></div></section>`;
 const inner = (h,p,k,crumb='') => `<section class="ih"><div class="wrap"><div class="c">${crumb}<h1>${h}</h1><p class="lead">${p}</p></div>${sun(k)}</div></section>`;
-const card = p => `<a href="#${p.id}"><div class="im">${art(p)}</div><h3>${p.t}</h3><p>${CATS[p.cat]}</p></a>`;
+/* Project picture: the sample artwork, blurred, until the project has  image:"file.jpg"  in content.js */
+const shot = p => p.image ? art(p) : `<span class="soon"><span aria-hidden="true">${art(p)}</span><b>Image coming soon</b></span>`;
+const card = p => `<a href="#${p.id}"><div class="im">${shot(p)}</div><h3>${p.t}</h3><p>${CATS[p.cat]}</p></a>`;
 const faqs = q => q.map(([a,b],i)=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
 const steps = () => `<ol class="steps">${[["Listen","We read what you have, talk to your team and agree what success looks like.",7],["Plan","One page: audiences, messages, formats, dates and budget.",16],["Make","Writers, designers, editors and developers work from the same brief.",26],["Measure","We report against the goals from step one, and tell you what to change.",37]].map(s=>`<li><svg viewBox="0 0 88 100" aria-hidden="true"><path d="M0 0H44V13H13V87H44V100H0Z" fill="#fff"/><path d="M51 0l${s[2]} ${s[2]*20/37}V${100-s[2]*8/37}L51 100z" fill="#ff9e6b"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>`;
 const sectors = () => `<ul class="sect">${SECTORS.map(s=>`<li>${ic(s[0])}${s[1]}</li>`).join('')}</ul>`;
@@ -100,7 +102,7 @@ const service = s => `${inner(s.name,s.short,SERVICE_IMG[s.id],'<a class="crumb"
 ${(r=>r.length?`<section class="band pale"><div class="wrap"><div class="head"><h2>Related work</h2><p class="note">Sample projects.</p></div><div class="work">${r.slice(0,3).map(card).join('')}</div></div></section>`:'')(PROJECTS.filter(p=>p.svc.includes(s.id)))}
 <section class="band"><div class="wrap"><h2 style="font-size:30px;margin-bottom:20px">Goes well with</h2><div class="chips">${SERVICES.filter(x=>x.id!==s.id).map(x=>`<a href="#${x.id}">${x.name}</a>`).join('')}</div></div></section>${cta()}`;
 
-const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];return `<section class="mid" style="padding-block:56px 0"><div class="wrap"><a class="crumb" href="#work">Portfolio</a><h1>${p.t}</h1><p class="lead muted" style="margin:18px 0 40px">${p.d}</p><div class="bigart">${art(p)}</div></div></section>
+const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];return `<section class="mid" style="padding-block:56px 0"><div class="wrap"><a class="crumb" href="#work">Portfolio</a><h1>${p.t}</h1><p class="lead muted" style="margin:18px 0 40px">${p.d}</p><div class="bigart">${shot(p)}</div></div></section>
 <section class="band"><div class="wrap"><div class="facts"><div><h3>The challenge</h3><p>${p.ch}</p></div><div><h3>What we did</h3><p>${p.ap}</p></div><div><h3>The result</h3><p>${p.out}</p></div></div><p class="note" style="margin-top:36px">Sample case study for ${p.sector.replace('&','and').toLowerCase()}, to be replaced with a real one.</p></div></section>
 <section class="band pale"><div class="wrap two" style="align-items:start"><div><h2 style="font-size:30px;margin-bottom:14px">Delivered</h2><ul class="ticks">${p.del.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><h2 style="font-size:30px;margin-bottom:20px">Services used</h2><div class="chips">${p.svc.map(id=>`<a style="background:#fff" href="#${id}">${svcOf(id).name}</a>`).join('')}</div></div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Next project</h2></div><div class="work next">${card(n)}</div></div></section>${cta()}`};
@@ -112,7 +114,7 @@ const app=$('#app'), NAV=[["about","About"],["services","Services"],["work","Por
 const drop = (h,t,label,cls,body) => `<div class="dd"><a href="#${h}">${t}</a><button aria-expanded="false" aria-label="${label}"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l5 5 5-5"/></svg></button><div class="${cls}">${body}</div></div>`;
 const menus = {
  services: t => drop('services',t,'Show all services','',SERVICES.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('')),
- work: t => drop('work',t,'Show selected projects','pf',PROJECTS.slice(0,6).map(p=>`<a href="#${p.id}"><span class="th" aria-hidden="true">${art(p)}</span><span><b>${p.t}</b><small>${CATS[p.cat]}</small></span></a>`).join('')+'<a class="all" href="#work">All projects</a>')
+ work: t => drop('work',t,'Show selected projects','pf',PROJECTS.slice(0,6).map(p=>`<a href="#${p.id}"><span class="th" aria-hidden="true">${shot(p)}</span><span><b>${p.t}</b><small>${CATS[p.cat]}</small></span></a>`).join('')+'<a class="all" href="#work">All projects</a>')
 };
 $('#nav').innerHTML = NAV.map(([h,t])=>menus[h]?menus[h](t):`<a href="#${h}">${t}</a>`).join('')+'<a class="btn" href="#contact">Start a project</a>';
 const closeDrops = keep => $$('.dd').forEach(d=>{ if(d===keep) return; d.classList.remove('open'); $('button',d).setAttribute('aria-expanded','false'); });

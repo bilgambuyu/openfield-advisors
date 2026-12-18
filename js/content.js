@@ -22,7 +22,7 @@ const CHAT = { on: true, name: "Porter", button: "How can we help?", side: "left
 
 const IMG = {
   // Homepage
-  hero: "hero-team.jpg",
+  hero: "hero-workshop.jpg",
   story: "agency-story.jpg",
   strategy: "strategy-advocacy.jpg",
   design: "design.jpg",                 // still the earlier photo: replace with a design desk photo
@@ -44,7 +44,7 @@ const IMG = {
   // About and contact
   team: "about-team.jpg",
   expect: "about-expect.jpg",
-  contact: "contact.jpg",
+  contact: "contact-laptop.jpg",
   field: "field-dusk.jpg"
 };
 
