@@ -152,11 +152,11 @@ const PROJECTS = [
    Replace text and photo together: add a square portrait to img/ and name it in photo */
 const QUOTES = [
  {photo:"client-4.jpg", name:"Mara Ellison", role:"Strategic Communications and Knowledge Manager, Oxfam",
-  text:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore."},
+  text:"They helped us turn a complex body of work into a clear story that our teams, partners and audiences could understand and use."},
  {photo:"client-2.jpg", name:"Jonas Reed", role:"Team Leader, Shift Project Ltd",
-  text:"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."},
+  text:"The team brought structure to the project without slowing us down. They listened carefully, asked the right questions and delivered work we could use straight away."},
  {photo:"client-5.jpg", name:"Mikko Laine", role:"Communications Officer, UNICEF",
-  text:"Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}
+  text:"What stood out was their ability to make complicated information feel simple, useful and engaging while keeping every detail accurate."}
 ];
 
 /* Client logos. Only add organisations you have worked with and whose written
