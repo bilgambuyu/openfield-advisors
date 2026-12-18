@@ -4,6 +4,7 @@
 (() => {
 const faq = t => FAQS.flatMap(g => g.q).find(q => q[0] === t)?.[1] || '';
 const START = ['Start a project', '#contact'];
+const FALLBACK = 'I can help with Openfield Advisors’ services, pricing, process and timelines. Try a question below, or send your question to the team and they will give you a specific answer.';
 
 /* Words that point to each service. Add the words your clients use. */
 const WORDS = {
@@ -48,7 +49,7 @@ const TOPICS = [
 const FIRST = ['What services do you offer?', 'What will it cost?', 'How do you work?', 'How soon can you start?'];
 
 /* Matching: whole words, simple plurals, and one typing mistake in longer words */
-const tidy = t => ' ' + t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const tidy = t => ' ' + String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const near = (a, b) => { // true when a and b differ by one letter
  if (a === b) return true; if (Math.min(a.length, b.length) < 6 || Math.abs(a.length - b.length) > 1) return false;
  let i = 0; while (a[i] === b[i] && i < a.length) i++;
@@ -66,18 +67,23 @@ function find(text) {
  const msg = tidy(text);
  const found = TOPICS.map(t => { const h = t.keys.map(k => hits(msg, k)).filter(Boolean); return { t, s: h.length ? t.weight + Math.max(...h) + (h.length - 1) * .5 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s);
  const svc = found.find(x => x.t.service); if (svc && found[0].t.chips) return { top: svc.t }; // a named service beats the general list
- return { top: found[0]?.t, also: found.slice(1).find(x => x.t.service)?.t.service };
+ const top = found[0]?.t;
+ // Avoid confidently answering a vague, one-word match when a more useful
+ // clarification is possible. A strong phrase match still answers normally.
+ const weak = found[0] && found[0].s < 3 && msg.trim().split(' ').length < 3;
+ return { top: weak ? undefined : top, also: found.slice(1).find(x => x.t.service)?.t.service };
 }
 window.openfieldChat = { find }; // used for testing
 
 /* Window */
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const icon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<path d="${d}"/>`; return s; };
-const log = el('div', { className: 'log', tabIndex: 0 }); log.setAttribute('role', 'log'); log.setAttribute('aria-label', 'Conversation');
-const input = el('input', { id: 'chatIn', type: 'text', maxLength: 300, autocomplete: 'off', placeholder: 'Ask about our services' }); input.setAttribute('aria-label', 'Your question');
-const form = el('form', { noValidate: true }, input, el('button', { className: 'btn', type: 'submit', textContent: 'Send' }));
+const log = el('div', { className: 'log', tabIndex: 0 }); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite'); log.setAttribute('aria-label', 'Conversation');
+const input = el('input', { id: 'chatIn', type: 'text', maxLength: 300, autocomplete: 'off', placeholder: 'Ask about our services' }); input.setAttribute('aria-label', 'Your question'); input.setAttribute('enterkeyhint', 'send');
+const send = el('button', { className: 'btn', type: 'submit', textContent: 'Send', disabled: true });
+const form = el('form', { noValidate: true }, input, send);
 const shut = el('button', { className: 'x', type: 'button' }, icon('M6 6l12 12M18 6L6 18')); shut.setAttribute('aria-label', 'Close chat');
-const box = el('section', { id: 'chat', hidden: true }, el('header', {}, el('h2', { textContent: CHAT.name }), shut), log, form); box.setAttribute('aria-label', `Chat with ${CHAT.name}, the Openfield assistant`);
+const box = el('section', { id: 'chat', hidden: true }, el('header', {}, el('div', {}, el('h2', { textContent: CHAT.name }), el('p', { className: 'chat-status', textContent: 'Openfield Advisors · Website assistant' })), shut), log, form); box.setAttribute('aria-label', `Chat with ${CHAT.name}, the Openfield assistant`);
 const open = el('button', { id: 'chatBtn', type: 'button' }, icon('M4 5h16v11H11l-5 4v-4H4z'), CHAT.button); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
 if (CHAT.side === 'right') [box, open].forEach(e => e.classList.add('right'));
 
@@ -91,21 +97,22 @@ function say(text, { list, links, chips } = {}) {
  log.append(b); return b;
 }
 function ask(q) {
- q = q.trim(); if (!q) return; last = q;
+ q = q.trim().replace(/\s+/g, ' '); if (!q) return; last = q;
  const mine = el('div', { className: 'me', textContent: q }); log.append(mine);
  const { top, also } = find(q);
  if (top) {
   const links = [...(top.links || [])]; if (also && !top.service && !top.chips) links.unshift([also.name, '#' + also.id]);
   say(typeof top.text === 'function' ? top.text() : top.text, { list: top.list, links: links.length ? links : null, chips: top.chips });
- } else say('I can only answer questions about Openfield Advisors and our services. Try one of these, or send your question to the team.', { links: [['Send it to the team', '#contact']], chips: 'start' });
- log.scrollTop = mine.offsetTop - 14;
+ } else say(FALLBACK, { links: [['Send it to the team', '#contact']], chips: 'start' });
+ log.scrollTop = log.scrollHeight;
 }
 function show(on) {
  box.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', on);
  if (on) { if (!log.childNodes.length) say(`Hello, I am ${CHAT.name}, the virtual assistant at Openfield Advisors. Ask me what we do, what it costs or how we work.`, { chips: 'start' }); (matchMedia('(hover:hover)').matches ? input : shut).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
 }
 open.onclick = () => show(true); shut.onclick = () => show(false);
-form.onsubmit = e => { e.preventDefault(); e.stopPropagation(); ask(input.value); input.value = ''; };
+form.onsubmit = e => { e.preventDefault(); e.stopPropagation(); ask(input.value); input.value = ''; send.disabled = true; };
+input.oninput = () => { send.disabled = !input.value.trim(); };
 box.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
 log.addEventListener('click', e => {
  const a = e.target.closest('a'); if (!a) return;
