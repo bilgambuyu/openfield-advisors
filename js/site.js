@@ -40,6 +40,10 @@ const ways = () => `<div class="ways">${[
  ].map(w=>`<div><svg viewBox="0 0 ${w[3]} 120" aria-hidden="true">${w[2]}</svg><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}</div>`;
 const needs = () => `<fieldset class="needs" aria-label="What you need">${NEEDS.map(([t],i)=>`<label><input type="checkbox" id="need${i}" data-need="${i}" ${picked.has(i)?'checked':''}>${t}</label>`).join('')}</fieldset>`;
 
+/* Client quotes: text and photos come from QUOTES in content.js */
+const person = `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="100" cy="88" r="34"/><path d="M34 200c0-42 28-66 66-66s66 24 66 66z"/></svg>`;
+const quote = q => `<figure><div class="face">${q.photo?`<img src="img/${q.photo}" alt="Portrait photo" loading="lazy">`:`${person}<span>Client photo</span>`}</div><div class="say"><blockquote><p>${q.text}</p></blockquote><figcaption><b>${q.name}</b>${q.role}</figcaption></div></figure>`;
+
 const pages = {
 home: () => `
 <section class="hero"><div class="wrap"><div class="copy"><h1>Communications, design and film for organisations with a purpose</h1><p class="lead">Openfield Advisors turns research, programmes and big ideas into campaigns, publications, films and websites that people understand and act on.</p><div class="btns"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="#work">See our work</a></div></div>${sun('hero',true)}</div></section>
@@ -59,7 +63,7 @@ home: () => `
 <section class="band sky"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>
 <section class="band mid"><div class="wrap"><div class="head"><h2>How a project runs</h2><p class="muted">Four stages, with dates agreed before we start.</p></div>${steps()}</div></section>
 <section class="band"><div class="wrap two" style="align-items:start"><div class="stack"><h2>Sectors we serve</h2><p class="lead muted">Subjects where accuracy matters, approvals take time and the audience is not always an expert.</p></div>${sectors()}</div></section>
-<section class="band pale"><div class="wrap"><div class="head"><h2>What clients say</h2><p class="note">Spaces for real quotes and logos. Nothing here is a real endorsement yet.</p></div><div class="slots">${["Add a quote about the result a project achieved.","Add a quote about what the team was like to work with.","Add a quote about solving a difficult brief or deadline."].map(q=>`<blockquote><p>${q}</p><footer style="background:none;color:var(--soft)">Name, role, organisation</footer></blockquote>`).join('')}</div><ul class="logos">${Array(6).fill('<li>Client logo</li>').join('')}</ul></div></section>
+<section class="band pale"><div class="wrap"><div class="head"><h2>What clients say</h2><p class="note">Placeholder text, photos and logos, to be replaced with real ones.</p></div><div class="quotes">${QUOTES.map(quote).join('')}</div><ul class="logos">${CLIENTS.map(c=>c.logo?`<li><img src="img/${c.logo}" alt="${c.name}" width="${c.width||120}" loading="lazy"></li>`:`<li class="blank">${ic(c.icon)}<span>${c.name}<br>logo here</span></li>`).join('')}</ul></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Insights</h2><a class="txt" href="#insights">All articles</a></div><div class="posts"><a class="feat" href="#${slug(POSTS[5].t)}"><div><span>${POSTS[5].cat}</span><h3>${POSTS[5].t}</h3><p>${POSTS[5].ex}</p></div>${im('portrait')}</a><div class="plist">${[0,2,3].map(i=>`<a href="#${slug(POSTS[i].t)}">${im(POST_IMG[i])}<div><span>${POSTS[i].cat}</span><h3>${POSTS[i].t}</h3></div></a>`).join('')}</div></div></div></section>
 <section class="band pale"><div class="wrap two" style="align-items:start"><div class="stack"><h2>Questions people ask first</h2><a class="btn line" href="#faq">All questions</a></div><div>${faqs([FAQS[0].q[0],FAQS[0].q[1],FAQS[1].q[0],FAQS[2].q[0]])}</div></div></section>${cta()}`,
 
