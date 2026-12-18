@@ -85,7 +85,19 @@ const send = el('button', { className: 'btn', type: 'submit', textContent: 'Send
 const form = el('form', { noValidate: true }, input, send);
 const shut = el('button', { className: 'x', type: 'button' }, icon('M6 6l12 12M18 6L6 18')); shut.setAttribute('aria-label', 'Close chat');
 const box = el('section', { id: 'chat', hidden: true }, el('header', {}, el('div', {}, el('h2', { textContent: CHAT.name }), el('p', { className: 'chat-status', textContent: 'Openfield Advisors' })), shut), log, form); box.setAttribute('aria-label', `Chat with ${CHAT.name}, the Openfield assistant`);
-const open = el('button', { id: 'chatBtn', type: 'button' }, icon('M4 5h16v11H11l-5 4v-4H4z'), CHAT.button); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
+const bubble = icon('M4 5h16v11H11l-5 4v-4H4z'); bubble.innerHTML += '<circle cx="8.3" cy="10.5" r="1.25"/><circle cx="12" cy="10.5" r="1.25"/><circle cx="15.7" cy="10.5" r="1.25"/>';
+const open = el('button', { id: 'chatBtn', type: 'button' }, bubble, el('span', { className: 'lbl' }, el('span', { textContent: CHAT.button }))); open.setAttribute('aria-label', CHAT.button); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
+
+/* The button types, opens to ask its question, then tucks away. It repeats twice at most, and never once the chat has been used */
+let used = false;
+const still = !MOTION || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const after = (s, f) => setTimeout(() => { if (!used) f(); }, s * 1000);
+function invite(left) {
+ open.classList.add('typing');
+ after(1.5, () => { open.classList.remove('typing'); open.classList.add('wide'); });
+ after(7.5, () => { open.classList.remove('wide'); if (left) after(24, () => invite(left - 1)); });
+}
+if (still) open.classList.add('wide'); else { open.classList.add('enter'); after(2, () => invite(2)); }
 if (CHAT.side === 'right') [box, open].forEach(e => e.classList.add('right'));
 
 let last = '', busy = false;
@@ -125,6 +137,7 @@ async function ask(q) {
  log.scrollTop = log.scrollHeight;
 }
 function show(on) {
+ if (on) { used = true; open.classList.remove('enter', 'typing'); if (!still) open.classList.remove('wide'); }
  box.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', on);
  if (on) { if (!log.childNodes.length) say(`Hello, I am ${CHAT.name}, the virtual assistant at Openfield Advisors. Ask me what we do, what it costs or how we work.`, { chips: 'start' }); (matchMedia('(hover:hover)').matches ? input : shut).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
 }
