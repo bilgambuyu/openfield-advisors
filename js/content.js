@@ -28,6 +28,7 @@ const IMG = {
   design: "design.jpg",                 // still the earlier photo: replace with a design desk photo
   web: "web-marketing.jpg",
   funding: "funding-production.jpg",
+  fundingGroup: "funding-meeting.jpg",
   brief: "brief.jpg",
   film: "film.jpg",
   // Service pages
@@ -191,7 +192,7 @@ const PILLARS = [
  {id:"strategy", img:"strategy", name:"Strategy and advocacy", text:"Decide what to say, who needs to hear it and when. Then say it where decisions are made."},
  {id:"creative", img:"design", name:"Design and motion", text:"Identities, reports, animation and film that make difficult subjects easy to follow."},
  {id:"digital", img:"web", name:"Web and marketing", text:"Websites people can use and campaigns you can measure, built by the same team."},
- {id:"partner", img:"funding", name:"Funding and production", text:"Proposals donors can say yes to, and the photography, audio and film to back them up."}
+ {id:"partner", img:"fundingGroup", name:"Funding and production", text:"Proposals donors can say yes to, and the photography, audio and film to back them up."}
 ];
 
 const SERVICE_IMG = {"communication-strategy":"svcStrategy","advocacy":"svcAdvocacy","public-relations":"svcPr","graphic-design":"svcDesign","motion-design":"svcMotion","video-editing":"svcVideo","web-development":"svcWeb","marketing":"svcMarketing","resource-mobilization":"svcFunding","multimedia-production":"svcMedia"};
