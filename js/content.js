@@ -17,8 +17,8 @@ const CONFIG = {
 /* Page animations (js/motion.js). false switches them off */
 const MOTION = true;
 
-/* Website assistant (js/chat.js). on: false hides it. side: "left" or "right" */
-const CHAT = { on: true, name: "Porter", button: "How can we help?", side: "left" };
+/* Website assistant (js/chat.js). endpoint is a same-site Netlify Function. */
+const CHAT = { on: true, name: "Porter", button: "How can we help?", side: "left", endpoint: "/.netlify/functions/chat" };
 
 const IMG = {
   // Homepage

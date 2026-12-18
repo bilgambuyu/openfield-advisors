@@ -1,6 +1,5 @@
-/* Website assistant. Free: it runs in the visitor's browser, with no AI service behind it.
-   It can only give answers built from content.js (SERVICES, FAQS, CONFIG) and the list below,
-   so it never talks about anything outside the agency. Settings: CHAT in content.js */
+/* Website assistant. It uses the secure Netlify Gemini endpoint when available,
+   and falls back to the local website matcher if the endpoint is unavailable. */
 (() => {
 const faq = t => FAQS.flatMap(g => g.q).find(q => q[0] === t)?.[1] || '';
 const START = ['Start a project', '#contact'];
@@ -89,7 +88,8 @@ const box = el('section', { id: 'chat', hidden: true }, el('header', {}, el('div
 const open = el('button', { id: 'chatBtn', type: 'button' }, icon('M4 5h16v11H11l-5 4v-4H4z'), CHAT.button); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
 if (CHAT.side === 'right') [box, open].forEach(e => e.classList.add('right'));
 
-let last = '';
+let last = '', busy = false;
+const aiHistory = [];
 const chip = q => el('button', { type: 'button', textContent: q, onclick: () => ask(q) });
 function say(text, { list, links, chips } = {}) {
  const b = el('div', { className: 'bot' }, el('p', { textContent: text }));
@@ -98,14 +98,30 @@ function say(text, { list, links, chips } = {}) {
  if (chips) b.append(el('div', { className: 'ch' }, ...(chips === 'services' ? SERVICES.map(s => s.name) : FIRST).map(chip)));
  log.append(b); return b;
 }
-function ask(q) {
- q = q.trim().replace(/\s+/g, ' '); if (!q) return; last = q;
- const mine = el('div', { className: 'me', textContent: q }); log.append(mine);
+function localAnswer(q) {
  const { top, also } = find(q);
- if (top) {
-  const links = [...(top.links || [])]; if (also && !top.service && !top.chips) links.unshift([also.name, '#' + also.id]);
-  say(typeof top.text === 'function' ? top.text() : top.text, { list: top.list, links: links.length ? links : null, chips: top.chips });
- } else say(FALLBACK, { links: [['Send it to the team', '#contact']], chips: 'start' });
+ if (!top) return { text: FALLBACK, links: [['Send it to the team', '#contact']], chips: 'start' };
+ const links = [...(top.links || [])]; if (also && !top.service && !top.chips) links.unshift([also.name, '#' + also.id]);
+ return { text: typeof top.text === 'function' ? top.text() : top.text, list: top.list, links: links.length ? links : null, chips: top.chips };
+}
+function setBusy(on) { busy = on; send.disabled = on || !input.value.trim(); input.setAttribute('aria-busy', on); }
+async function ask(q) {
+ q = q.trim().replace(/\s+/g, ' '); if (!q || busy) return; last = q;
+ const mine = el('div', { className: 'me', textContent: q }); log.append(mine);
+ setBusy(true);
+ const typing = say('Thinking…'); typing.classList.add('typing');
+ let answer;
+ try {
+  const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 8000);
+  const r = await fetch(CHAT.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ message: q, history: aiHistory.slice(-8) }), signal: controller.signal });
+  clearTimeout(timer);
+  if (!r.ok) throw new Error('Assistant unavailable');
+  const data = await r.json(); if (!data.answer) throw new Error('Empty assistant response');
+  answer = { text: data.answer };
+  aiHistory.push({ role: 'user', text: q }, { role: 'model', text: data.answer });
+ } catch { answer = localAnswer(q); }
+ typing.replaceWith(Object.assign(say(answer.text, answer), { className: 'bot' }));
+ setBusy(false);
  log.scrollTop = log.scrollHeight;
 }
 function show(on) {
@@ -113,7 +129,7 @@ function show(on) {
  if (on) { if (!log.childNodes.length) say(`Hello, I am ${CHAT.name}, the virtual assistant at Openfield Advisors. Ask me what we do, what it costs or how we work.`, { chips: 'start' }); (matchMedia('(hover:hover)').matches ? input : shut).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
 }
 open.onclick = () => show(true); shut.onclick = () => show(false);
-form.onsubmit = e => { e.preventDefault(); e.stopPropagation(); ask(input.value); input.value = ''; send.disabled = true; };
+form.onsubmit = e => { e.preventDefault(); e.stopPropagation(); const q = input.value; input.value = ''; send.disabled = true; ask(q); };
 input.oninput = () => { send.disabled = !input.value.trim(); };
 box.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
 log.addEventListener('click', e => {
