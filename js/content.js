@@ -151,11 +151,11 @@ const PROJECTS = [
 /* Client quotes. The photos are stand-ins from the site's own pictures.
    Replace text and photo together: add a square portrait to img/ and name it in photo */
 const QUOTES = [
- {photo:"client-1.jpg", name:"Name Surname", role:"Job title, Organisation",
+ {photo:"client-4.jpg", name:"Name Surname", role:"Job title, Organisation",
   text:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore."},
  {photo:"client-2.jpg", name:"Name Surname", role:"Job title, Organisation",
   text:"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."},
- {photo:"client-3.jpg", name:"Name Surname", role:"Job title, Organisation",
+ {photo:"client-5.jpg", name:"Name Surname", role:"Job title, Organisation",
   text:"Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}
 ];
 
