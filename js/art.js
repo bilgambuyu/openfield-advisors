@@ -6,18 +6,15 @@ const pic = (k,x,y,w,h,extra='') => `<image href="img/${IMG[k]}" x="${x}" y="${y
 const half = (cx,cy,r,fill) => `<path d="M${cx-r} ${cy}a${r} ${r} 0 0 1 ${2*r} 0z" fill="${fill}"/>`;
 const halfPic = (k,cx,cy,r) => {const i='h'+(++uid); return `<clipPath id="${i}"><path d="M${cx-r} ${cy}a${r} ${r} 0 0 1 ${2*r} 0z"/></clipPath><g clip-path="url(#${i})">${pic(k,cx-r,cy-r,2*r,r)}</g>`};
 const rays = (cx,cy,r1,r2,n,col,w=8) => Array.from({length:n},(_,i)=>{const a=Math.PI*(i+.5)/n, q=r2-(i%2)*(r2-r1)*.45; return `<line x1="${(cx-Math.cos(a)*r1).toFixed(1)}" y1="${(cy-Math.sin(a)*r1).toFixed(1)}" x2="${(cx-Math.cos(a)*q).toFixed(1)}" y2="${(cy-Math.sin(a)*q).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}).join('');
-/* The signature: a picture seen through an open door. Panel angles match the logo. */
-const PANEL = (x,y,w,h,fill,cls='') => `<path class="${cls}" style="transform-origin:${x}px 0" d="M${x} ${y}l${w} ${(h*.2).toFixed(1)}v${(h*.72).toFixed(1)}l${-w} ${(h*.08).toFixed(1)}z" fill="${fill}"/>`;
-const doorway = (k,x,y,w,h,frame,panel,cls='') => { const t=h*.1, pw=h*.37, g=h*.05, fw=w-pw-g; return `${pic(k,x+t-1,y+t-1,fw-t+1,h-2*t+2)}<path d="M${x} ${y}h${fw}v${t}h${t-fw}v${h-2*t}h${fw-t}v${t}h${-fw}z" fill="${frame}"/>${PANEL(x+fw+g,y,pw,h,panel,cls)}`; };
 const T = (x,y,s,t,f=C.w,w=600,x2='') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" ${x2}>${t}</text>`;
 const lines = (x,y,w,n,col,g=16,h=5) => Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*g}" width="${i===n-1?w*.6:w}" height="${h}" rx="${h/2}" fill="${col}"/>`).join('');
 
 /* Report covers, drawn at 300 x 420 */
 const COVERS = [
- ["Annual report", ()=>`<rect width="300" height="420" fill="${C.mid}"/>${doorway("workshop",24,96,252,236,C.w,C.sun)}${T(24,56,27,"Annual report")}${T(24,388,15,"The year in results",C.sky,400)}`],
+ ["Annual report", ()=>`<rect width="300" height="420" fill="${C.mid}"/>${pic("workshop",0,0,300,290)}<rect y="290" width="300" height="10" fill="${C.sun}"/>${T(24,352,27,"Annual report")}${T(24,380,15,"The year in results",C.sky,400)}`],
  ["Policy brief", ()=>`<rect width="300" height="420" fill="${C.w}"/>${pic('session',0,150,300,270)}<rect x="0" y="130" width="300" height="20" fill="${C.sun}"/>${T(24,56,27,'Policy brief',C.mid)}${T(24,84,15,'Five options for action','#565b78',400)}`],
  ["Impact review", ()=>`<rect width="300" height="420" fill="${C.sun}"/><circle cx="215" cy="250" r="135" fill="${C.mid}"/>${(()=>{const i='c'+(++uid);return `<clipPath id="${i}"><circle cx="215" cy="250" r="115"/></clipPath><g clip-path="url(#${i})">${pic('portrait',100,135,230,374)}</g>`})()}${T(24,56,27,'Impact review',C.mid)}${T(24,84,15,'Voices from the field',C.mid,400)}`],
- ["Strategy", ()=>`<rect width="300" height="420" fill="${C.az}"/>${pic("field",0,0,300,420)}<rect width="300" height="420" fill="${C.mid}" opacity=".35"/>${PANEL(168,0,132,420,C.sun)}${T(24,56,27,"Strategy")}${T(24,388,15,"Where we go next",C.w,400)}`],
+ ["Strategy", ()=>`${pic("field",0,0,300,420)}<rect width="300" height="420" fill="${C.mid}" opacity=".3"/>${T(24,56,27,"Strategy")}${T(24,84,15,"Where we go next",C.w,400)}`],
  ["Field guide", ()=>`<rect width="300" height="420" fill="${C.sky}"/>${pic('collab',24,120,252,190)}${T(24,56,27,'Field guide',C.mid)}${T(24,84,15,'Running a local campaign','#434a78',400)}${lines(24,336,252,4,'#b9bbcf')}`],
  ["Donor report", ()=>`<rect width="300" height="420" fill="${C.w}"/>${pic('jar',0,0,300,268)}<rect y="268" width="300" height="152" fill="${C.az}"/>${T(24,322,27,'Donor report')}${T(24,350,15,'What your support did',C.sky,400)}<circle cx="262" cy="268" r="24" fill="${C.sun}"/>`]
 ];

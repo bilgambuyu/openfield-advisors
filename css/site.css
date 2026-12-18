@@ -1,4 +1,4 @@
-/* Openfield Advisors. Type: Inter. Motif: photos seen through an open door. */
+/* Openfield Advisors. Type: Inter. Large photos to the page edge. The door appears in the logo and small graphic details, never on photos. */
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:Inter;src:url(../fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
 :root{color-scheme:light;--mid:#1b2140;--az:#3d4580;--sky:#e6e6ee;--pale:#f6f5f9;--sun:#ff9e6b;--w:#fff;--ink:#1b2140;--soft:#565b78;--line:#d3d4e0;--pad:clamp(56px,8vw,112px)}
@@ -177,31 +177,28 @@ footer .logo{margin-bottom:24px}footer .logo img{height:64px}
 @media(max-width:560px){#top .logo img{height:25px}}
 @media(max-width:350px){#top .logo img{height:21px}}
 
-/* ============ Openfield brand layer: Dusk palette, doorway motif ============ */
-:root{--panel:polygon(0 0,100% 20%,100% 92%,0 100%);--dawn:#ffe3d3}
+/* ============ Openfield brand layer: Dusk palette, full-bleed photos ============ */
+:root{--dawn:#ffe3d3}
 .btn,.filters button,.chips a,.arrows button,#burger,.f input:not([type=checkbox]),.f select,.f textarea,.news input{border-radius:4px}
 .needs input,.pick input{border-radius:4px}
 .work .im,.feat,.plist img,.pgrid img,.bigart{border-radius:0}
 .play{border-radius:4px}.play svg{margin-left:4px}
-.hero{background:linear-gradient(90deg,#1b2140 12%,#1b2140d9 46%,#1b214073),url(../img/field-dusk.jpg) center 60%/cover}
-.hero .wrap{gap:clamp(32px,4vw,64px);align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-.ih{background:var(--mid)}.ih .wrap{align-items:center;min-height:400px}.ih svg.door{padding-block:48px}
-svg.door{width:100%;height:auto;overflow:visible}
-.swing{animation:swing .9s cubic-bezier(.2,.7,.2,1) .15s backwards}@keyframes swing{from{transform:scaleX(.06)}}
-.peb,.trio>:nth-child(n) .peb{border-radius:0;clip-path:var(--panel);width:64px;height:92px;background:var(--sun);color:var(--mid)}
-.trio>*{grid-template-columns:64px 1fr}.peb .ic{width:28px;height:28px;translate:0 3px}
-.arch{--t:clamp(14px,1.8vw,24px);position:relative;border-radius:0;overflow:visible;border:var(--t) solid var(--mid);border-right:0;margin-right:27%;aspect-ratio:.86}
-.arch::after{content:"";position:absolute;left:calc(100% + var(--t)*.6);top:calc(var(--t)*-1);bottom:calc(var(--t)*-1);width:31%;background:var(--sun);clip-path:var(--panel)}
-.jar{border-radius:0}
+.hero,.ih,.cta{position:relative}.hero{background:var(--mid)}.ih{background:var(--mid)}
+.hero .wrap,.ih .wrap,.cta .wrap{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.hero .wrap{min-height:min(700px,calc(100vh - 112px))}.ih .wrap,.cta .wrap{min-height:420px}
+.hp{position:absolute;right:0;top:0;bottom:0;width:50%}.hero .hp{width:54%}
+.hp img,.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hero .copy{padding-right:clamp(24px,3.5vw,56px)}.ih .c,.cta .c{max-width:540px}
+/* Door details: icons, bullets, FAQ markers and project stages */
+:root{--panel:polygon(0 0,100% 20%,100% 92%,0 100%)}
+.trio>*{grid-template-columns:64px 1fr}.peb,.trio>:nth-child(n) .peb{border-radius:0;clip-path:var(--panel);width:64px;height:92px;background:var(--sun);color:var(--mid)}.peb .ic{width:28px;height:28px;translate:0 3px}
+.photo{aspect-ratio:1.15;overflow:hidden}.jar{border-radius:0;aspect-ratio:1.05}
 .steps li::before,.steps li::after{display:none}.steps svg{height:96px;width:auto}.steps h3{margin-top:24px}
 .ticks li::before{width:11px;height:20px;margin-top:4px;border-radius:0;clip-path:var(--panel)}
 summary::after{width:8px;height:30px;margin-right:16px;border-radius:0;clip-path:var(--panel);transition:width .2s,margin .2s}details[open] summary::after{rotate:none;width:24px;margin-right:0;background:var(--sun)}
-.cta .wrap{align-items:center}.cta svg.door{padding-block:48px}
-.txt{text-decoration-thickness:3px}
-.sunny .muted,.sunny p{color:var(--mid)}
-.azure.tile li a,.mid.tile li a{border-color:#ffffff4d}
-footer .logo img{height:72px}
-@media(max-width:820px){.hero .wrap,.ih .wrap,.cta .wrap{grid-template-columns:1fr;min-height:0;gap:28px}.hero{background:linear-gradient(#1b2140 20%,#1b2140b3),url(../img/field-dusk.jpg) center/cover}.hero svg.door{padding-bottom:48px}.ih svg.door,.cta svg.door{padding-block:8px 44px;margin-inline:0}}
+.txt{text-decoration-thickness:3px}.sunny p{color:var(--mid)}
+.azure.tile li a,.mid.tile li a{border-color:#ffffff4d}footer .logo img{height:72px}
+@media(max-width:820px){.hero .wrap,.ih .wrap,.cta .wrap{grid-template-columns:1fr;min-height:0;gap:0}.hero .copy{padding:52px 0 44px}.ih .c,.cta .c{padding-block:44px}.hp,.hero .hp{position:static;width:auto;height:clamp(250px,58vw,420px);margin-inline:calc(clamp(20px,4vw,40px)*-1)}}
 
 /* Client quotes: three matching cards */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
