@@ -84,7 +84,7 @@ const input = el('input', { id: 'chatIn', type: 'text', maxLength: 300, autocomp
 const send = el('button', { className: 'btn', type: 'submit', textContent: 'Send', disabled: true });
 const form = el('form', { noValidate: true }, input, send);
 const shut = el('button', { className: 'x', type: 'button' }, icon('M6 6l12 12M18 6L6 18')); shut.setAttribute('aria-label', 'Close chat');
-const box = el('section', { id: 'chat', hidden: true }, el('header', {}, el('div', {}, el('h2', { textContent: CHAT.name }), el('p', { className: 'chat-status', textContent: 'Openfield Advisors · Website assistant' })), shut), log, form); box.setAttribute('aria-label', `Chat with ${CHAT.name}, the Openfield assistant`);
+const box = el('section', { id: 'chat', hidden: true }, el('header', {}, el('div', {}, el('h2', { textContent: CHAT.name }), el('p', { className: 'chat-status', textContent: 'Openfield Advisors' })), shut), log, form); box.setAttribute('aria-label', `Chat with ${CHAT.name}, the Openfield assistant`);
 const open = el('button', { id: 'chatBtn', type: 'button' }, icon('M4 5h16v11H11l-5 4v-4H4z'), CHAT.button); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
 if (CHAT.side === 'right') [box, open].forEach(e => e.classList.add('right'));
 
