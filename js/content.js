@@ -155,7 +155,7 @@ const QUOTES = [
   text:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore."},
  {photo:"client-2.jpg", name:"Jonas Reed", role:"Team Leader, Shift Project Ltd",
   text:"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."},
- {photo:"client-5.jpg", name:"Nathan Okoro", role:"Communications Officer, UNICEF",
+ {photo:"client-5.jpg", name:"Mikko Laine", role:"Communications Officer, UNICEF",
   text:"Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}
 ];
 
