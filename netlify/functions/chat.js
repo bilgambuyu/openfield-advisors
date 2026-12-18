@@ -1,4 +1,6 @@
 const MODEL = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+const FALLBACK_MODEL = (process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.1-flash-lite').trim();
+const REQUEST_TIMEOUT_MS = 3500;
 
 const SYSTEM = `You are Porter, the helpful website assistant for Openfield Advisors.
 Answer only using the website facts below. Do not invent prices, clients, results, availability, contact details, or services.
@@ -35,24 +37,41 @@ exports.handler = async event => {
 
   const history = Array.isArray(input.history) ? input.history.slice(-8).filter(item => item && ['user', 'model'].includes(item.role) && typeof item.text === 'string').map(item => ({ role: item.role, parts: [{ text: item.text.slice(0, 1200) }] })) : [];
   const contents = [...history, { role: 'user', parts: [{ text: message }] }];
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`;
-
   try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { maxOutputTokens: 350 } })
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      console.error('Gemini request failed', { status: response.status, model: MODEL, message: data?.error?.message || 'Unknown Gemini API error' });
-      return json(502, { error: 'Gemini request failed' });
+    const models = [...new Set([MODEL, FALLBACK_MODEL].filter(Boolean))];
+    let lastFailure = { status: 502, message: 'Unknown Gemini API error' };
+    for (const model of models) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { maxOutputTokens: 350 } }),
+          signal: controller.signal
+        });
+        const data = await response.json();
+        if (response.ok) {
+          const answer = data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
+          if (answer) return json(200, { answer });
+          lastFailure = { status: 502, message: 'Gemini returned no answer' };
+        } else {
+          lastFailure = { status: response.status, message: data?.error?.message || 'Unknown Gemini API error' };
+          console.error('Gemini model failed', { status: response.status, model, message: lastFailure.message });
+          if (![429, 500, 502, 503, 504].includes(response.status)) break;
+        }
+      } catch (error) {
+        lastFailure = { status: 502, message: error?.name === 'AbortError' ? 'Gemini request timed out' : (error?.message || 'Unknown request error') };
+        console.error('Gemini model request error', { model, message: lastFailure.message });
+      } finally {
+        clearTimeout(timer);
+      }
     }
-    const answer = data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
-    if (!answer) return json(502, { error: 'Gemini returned no answer' });
-    return json(200, { answer });
+    console.error('All Gemini models failed', { primary: MODEL, fallback: FALLBACK_MODEL, status: lastFailure.status, message: lastFailure.message });
+    return json(502, { error: 'Gemini request failed' });
   } catch (error) {
-    console.error('Gemini request error', { model: MODEL, message: error?.message || 'Unknown request error' });
+    console.error('Gemini request setup error', { message: error?.message || 'Unknown request error' });
     return json(502, { error: 'Gemini request failed' });
   }
 };
