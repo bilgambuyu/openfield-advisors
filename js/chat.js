@@ -1,0 +1,116 @@
+/* Website assistant. Free: it runs in the visitor's browser, with no AI service behind it.
+   It can only give answers built from content.js (SERVICES, FAQS, CONFIG) and the list below,
+   so it never talks about anything outside the agency. Settings: CHAT in content.js */
+(() => {
+const faq = t => FAQS.flatMap(g => g.q).find(q => q[0] === t)?.[1] || '';
+const START = ['Start a project', '#contact'];
+
+/* Words that point to each service. Add the words your clients use. */
+const WORDS = {
+ 'communication-strategy': 'communication strategy, communications plan, comms, campaign, messaging, key messages, audience research, strategy, content plan, stakeholder',
+ 'advocacy': 'advocacy, advocacy campaign, awareness campaign, policy, position paper, lobbying, coalition, side event, decision makers, awareness',
+ 'public-relations': 'public relations, pr, media, press, journalist, press release, spokesperson, media training, crisis, reputation, op-ed',
+ 'graphic-design': 'graphic design, design, logo, brand, branding, rebrand, visual identity, brochure, flyer, poster, report, annual report, infographic, publication, layout, signage, banner',
+ 'motion-design': 'motion, animation, animated, explainer, gif, title sequence, 2d, logo animation',
+ 'video-editing': 'video, film, editing, edit, footage, documentary, subtitles, captions, reel, highlight, colour grading, interview',
+ 'web-development': 'website, website design, website development, web, webpage, microsite, landing page, wordpress, cms, accessibility, hosting, web design, developer',
+ 'marketing': 'marketing, social media, seo, advertising, advert, ads, email marketing, newsletter, google ads, paid social, linkedin, instagram, facebook',
+ 'resource-mobilization': 'resource mobilization, resource mobilisation, fundraising, funding, donor, proposal, concept note, grant, pitch deck, case for support, partnership',
+ 'multimedia-production': 'multimedia, photography, photographer, photo, podcast, audio, filming, exhibition, presentation, powerpoint, slides, storytelling'
+};
+const service = s => ({ weight: 1, words: WORDS[s.id], service: s,
+ text: s.short, list: s.deliver.slice(0, 4), links: [[s.name, '#' + s.id], START] });
+
+const TOPICS = [
+ { weight: 3, words: 'cost, price, pricing, how much, budget, rates, fee, fees, expensive, quote, quotation, estimate', text: faq('What will it cost?'), links: [START, ['All questions', '#faq']] },
+ { weight: 4, words: 'quote cover, included in, what is included, whats included', text: faq('What does a quote cover?'), links: [START] },
+ { weight: 4, words: 'retainer, monthly, ongoing, long term, subscription', text: faq('Do we need a retainer?'), links: [START] },
+ { weight: 4, words: 'just one, only one, single service, one thing, small project, small job', text: faq('Can we hire you for just one thing?'), links: [['All services', '#services'], START] },
+ { weight: 4, words: 'brand guidelines, our guidelines, existing brand, our brand', text: faq('Will you follow our brand guidelines?'), links: [START] },
+ { weight: 3, words: 'international organisation, international organization, ngo, un agency, united nations, public sector, government, foundation, sector, sectors, who do you work with, type of client, types of client, what clients', text: 'We work with international organisations, NGOs, public bodies, foundations and responsible businesses. We build time for clearance, several languages and accessibility into the schedule.', links: [['About the agency', '#about'], START] },
+ { weight: 4, words: 'who will we talk, who will i talk, contact person, who will work, account manager, project manager', text: faq('Who will we talk to?'), links: [['About the agency', '#about']] },
+ { weight: 4, words: 'how soon, how fast, how long, deadline, urgent, timeline, turnaround, when can you start, available, availability', text: faq('How soon can you start?'), links: [START] },
+ { weight: 4, words: 'feedback, revision, revisions, review round, make changes, request changes, ask for changes, amends', text: faq('How does feedback work?'), links: [START] },
+ { weight: 3, words: 'how do you work, process, how does it work, steps, stages, how a project', text: 'Every project has four stages, with dates agreed before we start:', list: ['Listen: agree what success looks like', 'Plan: audiences, messages, formats, dates and budget', 'Make: one team, one brief', 'Measure: report against the goals'], links: [['About the agency', '#about'], START] },
+ { weight: 3, words: 'portfolio, examples, previous work, past work, case study, case studies, samples, your work, projects', text: 'You can browse our projects by type on the Portfolio page.', links: [['See the portfolio', '#work']] },
+ { weight: 3, words: 'services, service, what do you do, what can you do, what do you offer, offer, help with, can you help, specialise, specialize', text: 'We offer ten services. Choose one to find out more:', chips: 'services' },
+ { weight: 3, words: 'who are you, about you, about openfield, openfield, your team, about the team, about the company, about the agency', text: 'Openfield Advisors is a communications and marketing agency. Strategists, writers, designers, editors and developers work from one brief.', links: [['About the agency', '#about'], ['All services', '#services']] },
+ { weight: 4, words: 'contact, email address, phone, telephone, call you, speak to, talk to a human, talk to someone, real person, human, reach you, get in touch, meeting, book', text: () => `You can write to ${CONFIG.email} or call ${CONFIG.phone}. Our hours are ${CONFIG.hours}. You can also send a short brief.`, links: [START] },
+ { weight: 4, words: 'where are you, located, location, address, office, based, opening hours, open', text: () => `${CONFIG.place}. Our hours are ${CONFIG.hours}.`, links: [['Contact', '#contact']] },
+ { weight: 3, words: 'start a project, new project, hire you, work with you, brief, get started, begin', text: 'Send us a short brief. We will reply with questions, ideas and an honest view of whether we can help.', links: [START] },
+ { weight: 2, words: 'article, articles, insights, blog, tips, advice', text: 'Our Insights page has short, practical reads on communication.', links: [['Read the insights', '#insights']] },
+ { weight: 4, words: 'are you a robot, are you a bot, are you ai, are you human, chatbot, your name, who is porter, porter', text: () => `I am ${CHAT.name}, an automated assistant. My answers come from this website. For anything else, our team can help.`, links: [['Contact the team', '#contact']] },
+ { weight: 4, words: 'privacy, my data, store my, gdpr', text: 'This chat runs in your browser. What you type here is not sent to us or saved.', links: [['Contact the team', '#contact']] },
+ { weight: 1, words: 'hello, hi, hey, good morning, good afternoon, good evening, bonjour', text: 'Hello. Ask me about our services, prices or how we work.', chips: 'start' },
+ { weight: 1, words: 'thanks, thank you, great, perfect, ok thanks, bye, goodbye', text: 'You are welcome. Anything else you would like to know?', chips: 'start' },
+ ...SERVICES.map(service)
+];
+const FIRST = ['What services do you offer?', 'What will it cost?', 'How do you work?', 'How soon can you start?'];
+
+/* Matching: whole words, simple plurals, and one typing mistake in longer words */
+const tidy = t => ' ' + t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const near = (a, b) => { // true when a and b differ by one letter
+ if (a === b) return true; if (Math.min(a.length, b.length) < 6 || Math.abs(a.length - b.length) > 1) return false;
+ let i = 0; while (a[i] === b[i] && i < a.length) i++;
+ const x = a.slice(i), y = b.slice(i);
+ return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+};
+const one = w => w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w;
+const hits = (msg, phrase) => {
+ const m = msg.trim().split(' ').map(one), p = tidy(phrase).trim().split(' ').map(one);
+ for (let i = 0; i + p.length <= m.length; i++) if (p.every((w, j) => near(m[i + j], w))) return p.length;
+ return 0;
+};
+TOPICS.forEach(t => t.keys = t.words.split(',').map(w => w.trim()));
+function find(text) {
+ const msg = tidy(text);
+ const found = TOPICS.map(t => { const h = t.keys.map(k => hits(msg, k)).filter(Boolean); return { t, s: h.length ? t.weight + Math.max(...h) + (h.length - 1) * .5 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s);
+ const svc = found.find(x => x.t.service); if (svc && found[0].t.chips) return { top: svc.t }; // a named service beats the general list
+ return { top: found[0]?.t, also: found.slice(1).find(x => x.t.service)?.t.service };
+}
+window.openfieldChat = { find }; // used for testing
+
+/* Window */
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const icon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<path d="${d}"/>`; return s; };
+const log = el('div', { className: 'log', tabIndex: 0 }); log.setAttribute('role', 'log'); log.setAttribute('aria-label', 'Conversation');
+const input = el('input', { id: 'chatIn', type: 'text', maxLength: 300, autocomplete: 'off', placeholder: 'Ask about our services' }); input.setAttribute('aria-label', 'Your question');
+const form = el('form', { noValidate: true }, input, el('button', { className: 'btn', type: 'submit', textContent: 'Send' }));
+const shut = el('button', { className: 'x', type: 'button' }, icon('M6 6l12 12M18 6L6 18')); shut.setAttribute('aria-label', 'Close chat');
+const box = el('section', { id: 'chat', hidden: true }, el('header', {}, el('h2', { textContent: CHAT.name }), shut), log, form); box.setAttribute('aria-label', `Chat with ${CHAT.name}, the Openfield assistant`);
+const open = el('button', { id: 'chatBtn', type: 'button' }, icon('M4 5h16v11H11l-5 4v-4H4z'), CHAT.button); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
+if (CHAT.side === 'right') [box, open].forEach(e => e.classList.add('right'));
+
+let last = '';
+const chip = q => el('button', { type: 'button', textContent: q, onclick: () => ask(q) });
+function say(text, { list, links, chips } = {}) {
+ const b = el('div', { className: 'bot' }, el('p', { textContent: text }));
+ if (list) b.append(el('ul', {}, ...list.map(t => el('li', { textContent: t }))));
+ if (links) b.append(el('div', { className: 'go' }, ...links.map(([t, h]) => el('a', { href: h, textContent: t }))));
+ if (chips) b.append(el('div', { className: 'ch' }, ...(chips === 'services' ? SERVICES.map(s => s.name) : FIRST).map(chip)));
+ log.append(b); return b;
+}
+function ask(q) {
+ q = q.trim(); if (!q) return; last = q;
+ const mine = el('div', { className: 'me', textContent: q }); log.append(mine);
+ const { top, also } = find(q);
+ if (top) {
+  const links = [...(top.links || [])]; if (also && !top.service && !top.chips) links.unshift([also.name, '#' + also.id]);
+  say(typeof top.text === 'function' ? top.text() : top.text, { list: top.list, links: links.length ? links : null, chips: top.chips });
+ } else say('I can only answer questions about Openfield Advisors and our services. Try one of these, or send your question to the team.', { links: [['Send it to the team', '#contact']], chips: 'start' });
+ log.scrollTop = mine.offsetTop - 14;
+}
+function show(on) {
+ box.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', on);
+ if (on) { if (!log.childNodes.length) say(`Hello, I am ${CHAT.name}, the virtual assistant at Openfield Advisors. Ask me what we do, what it costs or how we work.`, { chips: 'start' }); (matchMedia('(hover:hover)').matches ? input : shut).focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
+}
+open.onclick = () => show(true); shut.onclick = () => show(false);
+form.onsubmit = e => { e.preventDefault(); e.stopPropagation(); ask(input.value); input.value = ''; };
+box.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+log.addEventListener('click', e => {
+ const a = e.target.closest('a'); if (!a) return;
+ if (innerWidth < 700) show(false);
+ if (a.getAttribute('href') === '#contact') setTimeout(() => { const m = document.getElementById('fMsg'); if (m && !m.value && !FIRST.includes(last)) m.value = last; }, 60); // carry the question into the brief
+});
+if (CHAT.on) document.body.append(box, open);
+})();
