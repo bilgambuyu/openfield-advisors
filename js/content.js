@@ -3,8 +3,8 @@
    Images: swap the file names in IMG.
    ============================================================ */
 const CONFIG = {
-  email: "hello@example.com",             // placeholder: replace with your real address
-  phone: "+00 000 000 000",             // placeholder: replace
+  email: "hello@openfieldadvisors.com",
+  phone: "+43 688 6469 7117",
   hours: "Monday to Friday, 9:00 to 18:00",
   place: "Working remotely and on site, worldwide",
   formEndpoint: "",                     // e.g. a Formspree URL. Empty = visitors copy their brief instead
