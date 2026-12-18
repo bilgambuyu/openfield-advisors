@@ -217,3 +217,5 @@ summary::after{width:8px;height:30px;margin-right:16px;border-radius:0;clip-path
 .logos{grid-template-columns:repeat(7,1fr);background:#fff}.logos li{height:128px;padding:14px 10px}.logos img{height:auto;max-height:88px;max-width:100%}
 @media(max-width:1020px){.logos{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.logos{grid-template-columns:1fr 1fr}.logos li:last-child:nth-child(odd){grid-column:1/-1}}
+
+.hero .hp img{object-position:50% 30%}.ih .hp img,.cta .hp img{object-position:50% 35%}

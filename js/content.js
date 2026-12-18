@@ -14,19 +14,31 @@ const CONFIG = {
 };
 
 const IMG = {
-  hero: "workshop.jpg",
-  about: "collaboration.jpg",
-  session: "workshop-presenter.jpg",
-  desk: "collaboration-review.jpg",
-  portrait: "workshop-listening.jpg",
-  jar: "design-sketchbook.jpg",
-  collab: "collaboration.jpg",
-  design: "design.jpg",
-  digital: "digital-production.jpg",
-  laptop: "editing-laptop.jpg",
-  swatches: "design-swatches.jpg",
-  field: "field-dusk.jpg",
-  workshop: "workshop.jpg"
+  // Homepage
+  hero: "hero-team.jpg",
+  story: "agency-story.jpg",
+  strategy: "strategy-advocacy.jpg",
+  design: "design.jpg",                 // still the earlier photo: replace with a design desk photo
+  web: "web-marketing.jpg",
+  funding: "funding-production.jpg",
+  brief: "brief.jpg",
+  film: "film.jpg",
+  // Service pages
+  svcStrategy: "communication-strategy.jpg",
+  svcAdvocacy: "advocacy.jpg",
+  svcPr: "public-relations.jpg",
+  svcDesign: "graphic-design.jpg",
+  svcMotion: "motion-design.jpg",
+  svcVideo: "video-editing.jpg",
+  svcWeb: "web-development.jpg",
+  svcMarketing: "marketing.jpg",
+  svcFunding: "resource-mobilization.jpg",
+  svcMedia: "multimedia-production.jpg",
+  // About and contact
+  team: "about-team.jpg",
+  expect: "about-expect.jpg",
+  contact: "contact.jpg",
+  field: "field-dusk.jpg"
 };
 
 const SERVICES = [
@@ -169,14 +181,14 @@ const POSTS = [
 ];
 
 const PILLARS = [
- {id:"strategy", img:"workshop", name:"Strategy and advocacy", text:"Decide what to say, who needs to hear it and when. Then say it where decisions are made."},
+ {id:"strategy", img:"strategy", name:"Strategy and advocacy", text:"Decide what to say, who needs to hear it and when. Then say it where decisions are made."},
  {id:"creative", img:"design", name:"Design and motion", text:"Identities, reports, animation and film that make difficult subjects easy to follow."},
- {id:"digital", img:"digital", name:"Web and marketing", text:"Websites people can use and campaigns you can measure, built by the same team."},
- {id:"partner", img:"collab", name:"Funding and production", text:"Proposals donors can say yes to, and the photography, audio and film to back them up."}
+ {id:"digital", img:"web", name:"Web and marketing", text:"Websites people can use and campaigns you can measure, built by the same team."},
+ {id:"partner", img:"funding", name:"Funding and production", text:"Proposals donors can say yes to, and the photography, audio and film to back them up."}
 ];
 
-const SERVICE_IMG = {"communication-strategy":"workshop","advocacy":"session","public-relations":"about","graphic-design":"swatches","motion-design":"laptop","video-editing":"digital","web-development":"hero","marketing":"desk","resource-mobilization":"jar","multimedia-production":"portrait"};
-const POST_IMG = ["session","laptop","jar","desk","digital","portrait"];
+const SERVICE_IMG = {"communication-strategy":"svcStrategy","advocacy":"svcAdvocacy","public-relations":"svcPr","graphic-design":"svcDesign","motion-design":"svcMotion","video-editing":"svcVideo","web-development":"svcWeb","marketing":"svcMarketing","resource-mobilization":"svcFunding","multimedia-production":"svcMedia"};
+const POST_IMG = ["svcAdvocacy","svcMotion","svcWeb","svcFunding","film","svcDesign"];
 
 /* What each brief item maps to on the services side */
 const NEEDS = [
