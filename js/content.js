@@ -13,6 +13,9 @@ const CONFIG = {
   reelVideo: ""                         // e.g. "img/reel.mp4". Empty = the stills reel plays
 };
 
+/* Page animations (js/motion.js). false switches them off */
+const MOTION = true;
+
 /* Website assistant (js/chat.js). on: false hides it. side: "left" or "right" */
 const CHAT = { on: true, name: "Porter", button: "How can we help?", side: "left" };
 
