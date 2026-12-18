@@ -35,6 +35,7 @@ const TOPICS = [
  { weight: 3, words: 'how do you work, process, how does it work, steps, stages, how a project', text: 'Every project has four stages, with dates agreed before we start:', list: ['Listen: agree what success looks like', 'Plan: audiences, messages, formats, dates and budget', 'Make: one team, one brief', 'Measure: report against the goals'], links: [['About the agency', '#about'], START] },
  { weight: 3, words: 'portfolio, examples, previous work, past work, case study, case studies, samples, your work, projects', text: 'You can browse our projects by type on the Portfolio page.', links: [['See the portfolio', '#work']] },
  { weight: 3, words: 'services, service, what do you do, what can you do, what do you offer, offer, help with, can you help, specialise, specialize', text: 'We offer ten services. Choose one to find out more:', chips: 'services' },
+ { weight: 4, words: 'not sure what i need, not sure what we need, which service, what service, recommend, recommendation, where should i start, help me choose, right service', text: 'Tell me what you are trying to achieve, who it is for and when you need it. We can recommend the right mix of services, or you can send us a short brief and we will suggest a route.', links: [START, ['All services', '#services']] },
  { weight: 3, words: 'who are you, about you, about openfield, openfield, your team, about the team, about the company, about the agency', text: 'Openfield Advisors is a communications and marketing agency. Strategists, writers, designers, editors and developers work from one brief.', links: [['About the agency', '#about'], ['All services', '#services']] },
  { weight: 4, words: 'contact, email address, phone, telephone, call you, speak to, talk to a human, talk to someone, real person, human, reach you, get in touch, meeting, book', text: () => `You can write to ${CONFIG.email} or call ${CONFIG.phone}. Our hours are ${CONFIG.hours}. You can also send a short brief.`, links: [START] },
  { weight: 4, words: 'where are you, located, location, address, office, based, opening hours, open', text: () => `${CONFIG.place}. Our hours are ${CONFIG.hours}.`, links: [['Contact', '#contact']] },
@@ -68,10 +69,11 @@ function find(text) {
  const found = TOPICS.map(t => { const h = t.keys.map(k => hits(msg, k)).filter(Boolean); return { t, s: h.length ? t.weight + Math.max(...h) + (h.length - 1) * .5 : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s);
  const svc = found.find(x => x.t.service); if (svc && found[0].t.chips) return { top: svc.t }; // a named service beats the general list
  const top = found[0]?.t;
- // Avoid confidently answering a vague, one-word match when a more useful
- // clarification is possible. A strong phrase match still answers normally.
- const weak = found[0] && found[0].s < 3 && msg.trim().split(' ').length < 3;
- return { top: weak ? undefined : top, also: found.slice(1).find(x => x.t.service)?.t.service };
+ const serviceHit = found.find(x => x.t.service);
+ // When a visitor names a service and also says “help with” or “what do you
+ // offer”, answer the named service instead of showing the generic directory.
+ if (serviceHit && top?.chips === 'services') return { top: serviceHit.t };
+ return { top, also: found.slice(1).find(x => x.t.service)?.t.service };
 }
 window.openfieldChat = { find }; // used for testing
 
