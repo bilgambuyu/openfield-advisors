@@ -1,0 +1,169 @@
+(() => {
+const $ = (s,r=document) => r.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const im = (k,alt='',cls='') => `<img src="img/${IMG[k]}" alt="${alt}" ${cls?`class="${cls}"`:''} loading="lazy">`;
+const esc = t => String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const CATS = Object.fromEntries(PILLARS.map(p=>[p.id,p.name]));
+const svcOf = id => SERVICES.find(s=>s.id===id), slug = t => t.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'').split('-').slice(0,5).join('-');
+const picked = new Set();
+
+const P = {
+ team:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.500 19c0-3.500 2.500-5.500 5.500-5.500s5.500 2 5.500 5.500M15.500 14c3-.3 6 1.300 6 4.500"/>',
+ flex:'<path d="M4 8h11M19 8h1M4 16h1M9 16h11"/><circle cx="17" cy="8" r="2"/><circle cx="7" cy="16" r="2"/>',
+ direct:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
+ heart:'<path d="M12 20s-8-4.600-8-10.500A4.300 4.300 0 0 1 12 7.300a4.300 4.300 0 0 1 8 2.200C20 15.400 12 20 12 20z"/>',
+ gov:'<path d="M3 21h18M4 10h16M12 3l8 5H4zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
+ star:'<path d="M12 3l2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.500l-5.300 2.900 1.200-6-4.500-4.100 6-.7z"/>',
+ health:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+ leaf:'<path d="M5 19C5 11 10 6 19 5c0 9-5 14-14 14zM5 19l7-7"/>',
+ edu:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6zM9 12l2 2 4-4"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>'
+};
+const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
+const SECTORS = [["globe","International organisations"],["heart","NGOs and civil society"],["gov","Government"],["star","Foundations"],["health","Health"],["leaf","Climate and environment"],["edu","Education"],["shield","Humanitarian"],["brief","Business and CSR"]];
+const arrow = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+const tri = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z" fill="currentColor"/></svg>';
+
+/* The signature: a photo seen through an open door */
+const sun = (k,main=false) => `<svg class="door${main?' main':''}" viewBox="0 0 ${main?1000:860} 640" aria-hidden="true">${doorway(k,0,0,main?1000:860,640,'#ffffff','#ff9e6b','swing')}</svg>`;
+const cta = () => `<section class="cta"><div class="wrap"><div class="c"><h2>Tell us what you are working on</h2><p>A short description is enough. We will reply with questions, ideas and an honest view of whether we can help.</p><a class="btn" href="#contact">Start a project</a></div><svg class="door" viewBox="0 0 860 640" aria-hidden="true">${doorway('field',0,0,860,640,'#1b2140','#ffffff','swing')}</svg></div></section>`;
+const inner = (h,p,k,crumb='') => `<section class="ih"><div class="wrap"><div class="c">${crumb}<h1>${h}</h1><p class="lead">${p}</p></div>${sun(k)}</div></section>`;
+const card = p => `<a href="#${p.id}"><div class="im">${art(p)}</div><h3>${p.t}</h3><p>${CATS[p.cat]}</p></a>`;
+const faqs = q => q.map(([a,b],i)=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
+const steps = () => `<ol class="steps">${[["Listen","We read what you have, talk to your team and agree what success looks like.",7],["Plan","One page: audiences, messages, formats, dates and budget.",16],["Make","Writers, designers, editors and developers work from the same brief.",26],["Measure","We report against the goals from step one, and tell you what to change.",37]].map(s=>`<li><svg viewBox="0 0 88 100" aria-hidden="true"><path d="M0 0H44V13H13V87H44V100H0Z" fill="#fff"/><path d="M51 0l${s[2]} ${s[2]*20/37}V${100-s[2]*8/37}L51 100z" fill="#ff9e6b"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>`;
+const sectors = () => `<ul class="sect">${SECTORS.map(s=>`<li>${ic(s[0])}${s[1]}</li>`).join('')}</ul>`;
+const ways = () => `<div class="ways">${[
+ ["One specialist","A strategist, designer, editor or developer who joins your team for a defined task.",`<circle cx="60" cy="40" r="24" fill="#ff9e6b"/><path d="M14 120a46 46 0 0 1 92 0z" fill="#1b2140"/>`,120],
+ ["A full project team","Everyone the job needs, led by one person who answers to you.",`<circle cx="50" cy="52" r="18" fill="#3d4580"/><circle cx="190" cy="52" r="18" fill="#3d4580"/><path d="M12 120a38 38 0 0 1 76 0zM152 120a38 38 0 0 1 76 0z" fill="#8e94c8"/><circle cx="120" cy="36" r="22" fill="#ff9e6b"/><path d="M74 120a46 46 0 0 1 92 0z" fill="#1b2140"/>`,240],
+ ["A long-term partner","Monthly support across your communications, planned together and reviewed each quarter.",`<circle cx="70" cy="60" r="60" fill="#3d4580"/><circle cx="140" cy="60" r="60" fill="#ff9e6b"/><path d="M105 11.300a60 60 0 0 1 0 97.400a60 60 0 0 1 0-97.400z" fill="#1b2140"/>`,200]
+ ].map(w=>`<div><svg viewBox="0 0 ${w[3]} 120" aria-hidden="true">${w[2]}</svg><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}</div>`;
+const needs = () => `<fieldset class="needs" aria-label="What you need">${NEEDS.map(([t],i)=>`<label><input type="checkbox" id="need${i}" data-need="${i}" ${picked.has(i)?'checked':''}>${t}</label>`).join('')}</fieldset>`;
+
+const pages = {
+home: () => `
+<section class="hero"><div class="wrap"><div class="copy"><h1>Communications, design and film for organisations with a purpose</h1><p class="lead">Openfield Advisors turns research, programmes and big ideas into campaigns, publications, films and websites that people understand and act on.</p><div class="btns"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="#work">See our work</a></div></div>${sun('hero',true)}</div></section>
+<section class="band" style="padding-block:clamp(44px,5vw,72px)"><div class="wrap trio">
+ <div><span class="peb">${ic('team')}</span><div><h3>One joined-up team</h3><p class="muted">Strategy, design, film and web work from one brief.</p></div></div>
+ <div><span class="peb">${ic('flex')}</span><div><h3>Sized to your project</h3><p class="muted">A single infographic or a year of campaigns.</p></div></div>
+ <div><span class="peb">${ic('direct')}</span><div><h3>Direct contact</h3><p class="muted">You talk to the people who do the work.</p></div></div></div></section>
+<section class="band pale"><div class="wrap two"><div class="arch">${im('about','Two colleagues going through a draft together')}</div><div class="stack"><h2>Good work often goes unseen. We fix that.</h2><p class="lead">Reports go unread. Results stay in spreadsheets. Strong programmes lose funding because nobody could explain them quickly.</p><p>We are a full-service communications and marketing agency. We find the story inside the detail, then give it the shape it needs: a policy brief, a three-minute film, a website or a campaign that runs in several countries.</p><a class="btn line" href="#about">About the agency</a></div></div></section>
+<section id="svc"><div class="mid"><div class="wrap band" style="padding-bottom:clamp(36px,4vw,56px)"><div class="head" style="margin:0"><h2>Ten services, one team</h2><p class="muted">Use one or combine several. Each service has its own page with what you receive.</p></div></div></div>
+ <div class="check">${PILLARS.map((p,i)=>`<div class="ph">${im(p.img)}</div><div class="tile ${['azure','sky','sunny','mid'][i]}"><h3>${p.name}</h3><p>${p.text}</p><ul>${SERVICES.filter(s=>s.pillar===p.id).map(s=>`<li><a href="#${s.id}">${s.name}</a></li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="band mid"><div class="wrap"><div class="two"><div class="fan">${cover(3)}${cover(2)}${cover(0)}</div><div class="stack"><h2>Reports that get read</h2><p class="lead">Annual reports, policy briefs and research, edited and designed so a busy reader finds the point in seconds.</p><p class="muted">We structure the content, draw the charts, set the pages and deliver print-ready and accessible digital versions.</p><a class="btn" href="#graphic-design">Publication design</a></div></div>
+ <div class="head" style="margin:clamp(48px,6vw,84px) 0 20px"><h3>Cover designs</h3><div class="arrows"><button data-rail="-1" aria-label="Previous covers">${arrow(-1)}</button><button data-rail="1" aria-label="Next covers">${arrow(1)}</button></div></div>
+ <div class="rail" tabindex="0" aria-label="Cover designs">${COVERS.map((c,i)=>`<div>${cover(i)}<p>${c[0]}</p></div>`).join('')}</div><p class="note">Sample covers, drawn for this site.</p></div></section>
+<section class="band sky"><div class="wrap two"><div><h2>What do you need?</h2><p class="lead" style="margin-top:16px">Tick what applies. We will carry it into your brief.</p>${needs()}<div class="btns" style="align-items:center"><a class="btn" href="#contact" id="briefBtn">Continue to your brief</a><span id="briefN" role="status"></span></div></div><div class="jar">${im('jar','Sketchbook with layout ideas on a studio table','fill')}</div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>Selected work</h2><div class="filters" data-filters>${filterBtns()}</div></div><div class="work mix" id="workGrid">${PROJECTS.slice(0,6).map(card).join('')}</div><div class="btns" style="margin-top:44px;align-items:center;justify-content:space-between"><a class="btn line" href="#work">All projects</a><p class="note">Sample projects, to be replaced with real case studies.</p></div></div></section>
+<section class="film">${im('digital')}<div class="wrap"><div class="stack"><h2>Film and animation, from script to final cut</h2><p class="lead">Interviews, event films, explainers and short edits for social, with subtitles in the languages you need.</p><a class="txt" href="#video-editing">How we make films</a></div><button class="play" data-reel aria-label="Play the showreel">${tri}</button></div></section>
+<section class="band sky"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>
+<section class="band mid"><div class="wrap"><div class="head"><h2>How a project runs</h2><p class="muted">Four stages, with dates agreed before we start.</p></div>${steps()}</div></section>
+<section class="band"><div class="wrap two" style="align-items:start"><div class="stack"><h2>Sectors we serve</h2><p class="lead muted">Subjects where accuracy matters, approvals take time and the audience is not always an expert.</p></div>${sectors()}</div></section>
+<section class="band pale"><div class="wrap"><div class="head"><h2>What clients say</h2><p class="note">Spaces for real quotes and logos. Nothing here is a real endorsement yet.</p></div><div class="slots">${["Add a quote about the result a project achieved.","Add a quote about what the team was like to work with.","Add a quote about solving a difficult brief or deadline."].map(q=>`<blockquote><p>${q}</p><footer style="background:none;color:var(--soft)">Name, role, organisation</footer></blockquote>`).join('')}</div><ul class="logos">${Array(6).fill('<li>Client logo</li>').join('')}</ul></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>Insights</h2><a class="txt" href="#insights">All articles</a></div><div class="posts"><a class="feat" href="#${slug(POSTS[5].t)}"><div><span>${POSTS[5].cat}</span><h3>${POSTS[5].t}</h3><p>${POSTS[5].ex}</p></div>${im('portrait')}</a><div class="plist">${[0,2,3].map(i=>`<a href="#${slug(POSTS[i].t)}">${im(POST_IMG[i])}<div><span>${POSTS[i].cat}</span><h3>${POSTS[i].t}</h3></div></a>`).join('')}</div></div></div></section>
+<section class="band pale"><div class="wrap two" style="align-items:start"><div class="stack"><h2>Questions people ask first</h2><a class="btn line" href="#faq">All questions</a></div><div>${faqs([FAQS[0].q[0],FAQS[0].q[1],FAQS[1].q[0],FAQS[2].q[0]])}</div></div></section>${cta()}`,
+
+about: () => `${inner('A team that cares whether people understand','Strategists, writers, designers, editors and developers, working from one brief.','session')}
+<section class="band"><div class="wrap two"><div class="stack"><h2>Why we exist</h2><p class="lead">Organisations doing serious work deserve communications of the same quality.</p><p>Too often they choose between a large agency that is slow and expensive, and a patchwork of freelancers who never meet. We offer a third option: a compact senior team that covers the whole job and stays easy to reach.</p><p>We work with international organisations, NGOs, public bodies, foundations and responsible businesses.</p></div><div class="arch">${im('desk','Colleague listening during a review')}</div></div></section>
+<section class="band mid"><div class="wrap"><div class="head"><h2>How a project runs</h2></div>${steps()}</div></section>
+<section class="srow"><div class="ph">${im('collab','Two colleagues reviewing a document')}</div><div class="tile sky"><h2>What you can expect</h2><ul class="ticks" style="font-weight:400;font-size:17px">${["Senior people on your project from the first call to the last file","A written scope and price before anything starts","Plain language, in our emails as well as your report","Accessible design as standard, not as an extra","Files you own, in formats your team can edit"].map(t=>`<li>${t}</li>`).join('')}</ul></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>
+<section class="band pale"><div class="wrap two" style="align-items:start"><h2>Sectors we serve</h2>${sectors()}</div></section>${cta()}`,
+
+services: () => `${inner('Services','Ten specialisms in four groups. Choose one, or let us put the right mix together.','workshop')}
+<div>${PILLARS.map((p,i)=>`<section class="srow"><div class="ph">${im(p.img)}</div><div class="tile ${['azure','sky','sunny','mid'][i]}"><h2>${p.name}</h2><p style="font-size:18px">${p.text}</p><ul>${SERVICES.filter(s=>s.pillar===p.id).map(s=>`<li><a href="#${s.id}">${s.name}</a></li>`).join('')}</ul></div></section>`).join('')}</div>
+<section class="band"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>${cta()}`,
+
+work: () => `${inner('Our work','Campaigns, identities, publications, films and websites.','design')}
+<section class="band"><div class="wrap"><div class="head"><div class="filters" data-filters>${filterBtns()}</div><p class="note">Sample projects, to be replaced with real case studies.</p></div><div class="work" id="workGrid" data-all>${PROJECTS.map(card).join('')}</div></div></section>${cta()}`,
+
+insights: () => `${inner('Insights','Short, practical reads on communicating work that matters.','desk')}
+<section class="band"><div class="wrap pgrid">${POSTS.map((p,i)=>`<a href="#${slug(p.t)}">${im(POST_IMG[i])}<span>${p.cat}</span><h3>${p.t}</h3><p>${p.ex}</p></a>`).join('')}</div></section>${cta()}`,
+
+faq: () => `${inner('Frequently asked questions','Cost, scope and what it is like to work together.','collab')}
+${FAQS.map((g,i)=>`<section class="band ${i%2?'pale':''}" style="padding-block:clamp(40px,6vw,80px)"><div class="wrap two" style="align-items:start"><h2>${g.g}</h2><div>${faqs(g.q)}</div></div></section>`).join('')}${cta()}`,
+
+contact: () => `${inner('Start a project','Tell us the basics. We will come back with questions and next steps.','hero')}
+<section class="band"><div class="wrap two" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><form class="f" id="brief" novalidate>
+<fieldset class="pick full"><legend>What do you need?</legend><div>${NEEDS.map(([t],i)=>`<label><input type="checkbox" id="cneed${i}" data-need="${i}" ${picked.has(i)?'checked':''}>${t}</label>`).join('')}</div></fieldset>
+<label class="l">Name<input id="fName" name="name" autocomplete="name" required></label><label class="l">Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+<label class="l">Organisation (optional)<input id="fOrg" name="organisation" autocomplete="organization"></label><label class="l">When do you need it?<select id="fWhen" name="timing"><option>No fixed date</option><option>Within a month</option><option>In one to three months</option><option>Later this year or next</option></select></label>
+<label class="l full">About the project<textarea id="fMsg" name="message" required placeholder="What is it, who is it for, and what should change as a result?"></textarea></label>
+<div class="full btns" style="align-items:center"><button class="btn">Send brief</button><span class="err" id="fErr" role="alert"></span></div></form>
+<div class="ways3"><div class="arch" style="max-width:420px">${im('session','Team member presenting at a planning wall')}</div><div><h3>Email</h3><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></div><div><h3>Phone</h3><p>${CONFIG.phone}<br><span class="muted">${CONFIG.hours}</span></p></div><div><h3>Where we work</h3><p>${CONFIG.place}</p></div></div></div></section>`
+};
+
+function filterBtns(){return [['','All'],...PILLARS.map(p=>[p.id,p.name])].map(([id,n],i)=>`<button data-cat="${id}" aria-pressed="${!i}">${n}</button>`).join('')}
+
+const service = s => `${inner(s.name,s.short,SERVICE_IMG[s.id],'<a class="crumb" href="#services">All services</a>')}
+<section class="band"><div class="wrap two" style="align-items:start"><div class="prose"><p>${s.intro}</p><p><a class="btn" href="#contact">Ask about this service</a></p></div><div><h2 style="font-size:30px;margin-bottom:14px">What we deliver</h2><ul class="deliv">${s.deliver.map(d=>`<li>${d}</li>`).join('')}</ul></div></div></section>
+${(r=>r.length?`<section class="band pale"><div class="wrap"><div class="head"><h2>Related work</h2><p class="note">Sample projects.</p></div><div class="work">${r.slice(0,3).map(card).join('')}</div></div></section>`:'')(PROJECTS.filter(p=>p.svc.includes(s.id)))}
+<section class="band"><div class="wrap"><h2 style="font-size:30px;margin-bottom:20px">Goes well with</h2><div class="chips">${SERVICES.filter(x=>x.id!==s.id).map(x=>`<a href="#${x.id}">${x.name}</a>`).join('')}</div></div></section>${cta()}`;
+
+const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];return `<section class="mid" style="padding-block:56px 0"><div class="wrap"><a class="crumb" href="#work">All work</a><h1>${p.t}</h1><p class="lead muted" style="margin:18px 0 40px">${p.d}</p><div class="bigart">${art(p)}</div></div></section>
+<section class="band"><div class="wrap"><div class="facts"><div><h3>The challenge</h3><p>${p.ch}</p></div><div><h3>What we did</h3><p>${p.ap}</p></div><div><h3>The result</h3><p>${p.out}</p></div></div><p class="note" style="margin-top:36px">Sample case study for ${p.sector.replace('&','and').toLowerCase()}, to be replaced with a real one.</p></div></section>
+<section class="band pale"><div class="wrap two" style="align-items:start"><div><h2 style="font-size:30px;margin-bottom:14px">Delivered</h2><ul class="ticks">${p.del.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><h2 style="font-size:30px;margin-bottom:20px">Services used</h2><div class="chips">${p.svc.map(id=>`<a style="background:#fff" href="#${id}">${svcOf(id).name}</a>`).join('')}</div></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>Next project</h2></div><div class="work next">${card(n)}</div></div></section>${cta()}`};
+
+const article = (p,i) => `${inner(p.t,p.ex,POST_IMG[i],'<a class="crumb" href="#insights">All articles</a>')}<section class="band"><div class="wrap two" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"><article class="prose">${p.more.map(t=>`<p>${t}</p>`).join('')}</article><aside class="plist"><h2 style="font-size:30px;margin-bottom:20px">Read next</h2>${[1,2,3].map(d=>(i+d)%POSTS.length).map(j=>`<a href="#${slug(POSTS[j].t)}">${im(POST_IMG[j])}<div><span>${POSTS[j].cat}</span><h3>${POSTS[j].t}</h3></div></a>`).join('')}</aside></div></section>${cta()}`;
+
+/* Router */
+const app=$('#app'), NAV=[["about","About"],["services","Services"],["work","Work"],["insights","Insights"],["faq","FAQ"]];
+$('#nav').innerHTML = NAV.map(([h,t])=>h==='services'?`<div class="dd"><a href="#services">Services</a><button aria-expanded="false" aria-label="Show all services"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l5 5 5-5"/></svg></button><div>${SERVICES.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('')}</div></div>`:`<a href="#${h}">${t}</a>`).join('')+'<a class="btn" href="#contact">Start a project</a>';
+$('#uMail').textContent=CONFIG.email; $('#uMail').href='mailto:'+CONFIG.email; $('#uHours').textContent=CONFIG.hours;
+const soc=Object.entries(CONFIG.social).filter(x=>x[1]);
+$('#foot').innerHTML=`<div class="wrap"><div class="fg"><div><a href="#home" class="logo" aria-label="Openfield Advisors, home"><img src="img/logo-footer.svg" width="369" height="107" alt="Openfield Advisors"></a><p style="color:var(--sky);max-width:34ch">Communications, design and film for organisations with a purpose.</p><form id="news" novalidate style="margin-top:28px"><label for="nMail" style="font-weight:600">Get new articles by email</label><div class="news"><input id="nMail" type="email" autocomplete="email" placeholder="you@organisation.org"><button class="btn">Subscribe</button></div><p id="nMsg" role="status" style="font-size:15px;margin-top:8px;color:var(--sky)"></p></form></div>
+<div><h3>Services</h3><ul>${PILLARS.map(p=>`<li><a href="#services">${p.name}</a></li>`).join('')}</ul></div><div><h3>Agency</h3><ul>${NAV.filter(n=>n[0]!=='services').map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="#contact">Contact</a></li></ul></div><div><h3>Contact</h3><ul><li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li><li>${CONFIG.phone}</li>${soc.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} Openfield Advisors</span><a href="#contact" style="color:inherit">Start a project</a></div></div>`;
+
+function closeNav(){ $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded','false'); $('.dd').classList.remove('open'); $('.dd>button').setAttribute('aria-expanded','false'); }
+let first=true;
+function route(){
+ const h=location.hash.slice(1)||'home'; if(h==='app'||h==='svc') return;
+ let html,t; const s=svcOf(h), p=PROJECTS.find(x=>x.id===h), a=POSTS.findIndex(x=>slug(x.t)===h);
+ if(pages[h]) html=pages[h](), t=h==='home'?'':h[0].toUpperCase()+h.slice(1); else if(s) html=service(s),t=s.name; else if(p) html=project(p),t=p.t; else if(a>=0) html=article(POSTS[a],a),t=POSTS[a].t; else html=pages.home(),t='';
+ app.innerHTML=html; document.title=t?`${t} | Openfield Advisors`:'Openfield Advisors'; closeNav();
+ const cur=s?'services':p?'work':a>=0?'insights':h; $$('#nav a').forEach(l=>l.getAttribute('href')==='#'+cur?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+ if(!first){ scrollTo({top:0,behavior:'instant'}); app.focus({preventScroll:true}); } first=false; count();
+}
+function count(){ const b=$('#briefN'); if(b) b.textContent=picked.size?`${picked.size} selected`:''; }
+addEventListener('hashchange',route);
+
+document.addEventListener('click',e=>{
+ const t=e.target, f=t.closest('[data-cat]'), r=t.closest('[data-rail]');
+ if(t.closest('#skip')){e.preventDefault();app.focus();}
+ if(f){ const g=$('#workGrid'), c=f.dataset.cat; $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b===f)); const l=PROJECTS.filter(p=>!c||p.cat===c); g.innerHTML=('all' in g.dataset?l:l.slice(0,6)).map(card).join(''); }
+ if(r){ const el=$('.rail'); el.scrollBy({left:r.dataset.rail*el.clientWidth*.7,behavior:'smooth'}); }
+ if(t.closest('#burger')){ const o=$('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded',o); }
+ const d=t.closest('.dd>button'); if(d){ const o=$('.dd').classList.toggle('open'); d.setAttribute('aria-expanded',o); } else if(!t.closest('.dd')) { $('.dd').classList.remove('open'); $('.dd>button').setAttribute('aria-expanded','false'); }
+ const l=t.closest('a[href^="#"]'); if(l&&l.getAttribute('href')==='#'+(location.hash.slice(1)||'home')){ closeNav(); scrollTo({top:0,behavior:'smooth'}); }
+ if(t.closest('[data-reel]')) openReel(); if(t.closest('[data-close]')) $('#reel').close(); if(t.closest('[data-again]')) playStills();
+ if(t.closest('#copyBrief')) navigator.clipboard.writeText($('#briefText').textContent).then(()=>t.textContent='Copied',()=>t.textContent='Select the text to copy it');
+});
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeNav(); });
+document.addEventListener('change',e=>{ const n=e.target.dataset?.need; if(n!==undefined){ e.target.checked?picked.add(+n):picked.delete(+n); count(); } });
+
+/* Forms */
+const okMail=v=>/^\S+@\S+\.\S+$/.test(v);
+document.addEventListener('submit',async e=>{
+ e.preventDefault(); const f=e.target;
+ if(f.id==='news'){ const v=$('#nMail').value.trim(), m=$('#nMsg'); if(!okMail(v)){m.textContent='Enter a full email address, such as name@example.org.';return}
+  if(!CONFIG.newsletterEndpoint){m.textContent='Sign-up is not connected yet, so your address was not saved.';return}
+  try{const r=await fetch(CONFIG.newsletterEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:v})});if(!r.ok)throw 0;m.textContent='You are subscribed.'}catch{m.textContent='Sign-up failed. Try again in a moment.'} return }
+ if(f.id==='brief'){
+  const bad=[$('#fName'),$('#fEmail'),$('#fMsg')].filter(i=>{const b=!i.value.trim()||(i.type==='email'&&!okMail(i.value.trim()));i.setAttribute('aria-invalid',b);return b});
+  if(bad.length){$('#fErr').textContent='Add your '+bad.map(b=>({fName:'name',fEmail:'full email address',fMsg:'project description'})[b.id]).join(', ')+'.';bad[0].focus();return} $('#fErr').textContent='';
+  const d=Object.fromEntries(new FormData(f)); d.needs=[...picked].map(i=>NEEDS[i][0]);
+  const txt=`Project brief for Openfield Advisors\n\nNeeds: ${d.needs.join('; ')||'Not specified'}\nTiming: ${d.timing}\n\n${d.message}\n\n${d.name}${d.organisation?', '+d.organisation:''}\n${d.email}`;
+  if(CONFIG.formEndpoint){ const b=$('.btn',f); b.disabled=true; b.textContent='Sending'; try{const r=await fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;f.innerHTML='<div class="done" role="status"><h3>Brief sent</h3><p>We will reply to '+esc(d.email)+'.</p></div>';picked.clear();}catch{b.disabled=false;b.textContent='Send brief';$('#fErr').textContent='The brief was not sent. Check your connection and try again, or email '+CONFIG.email+'.'} }
+  else { f.innerHTML=`<div class="done" role="status"><h3>Your brief is ready to email</h3><p>This form is not connected to an inbox yet, so nothing was sent. Copy the brief and email it to ${CONFIG.email}.</p><pre id="briefText">${esc(txt)}</pre><button type="button" class="btn" id="copyBrief">Copy brief</button></div>`; $('.done').scrollIntoView({block:'center'}); }
+ }
+});
+
+/* Showreel: plays CONFIG.reelVideo, or a short sequence of stills */
+let tm; const REEL=[["workshop","It starts with listening"],["design","Then we shape the story"],["digital","We cut, animate and build"],["portrait","And keep people at the centre"],["hero","Openfield Advisors"]];
+function openReel(){ const d=$('#reel'); d.innerHTML=`<div class="stage">${CONFIG.reelVideo?`<video src="${CONFIG.reelVideo}" controls autoplay playsinline></video>`:REEL.map(r=>`<figure>${im(r[0])}<figcaption>${r[1]}</figcaption></figure>`).join('')}</div><div class="ctl"><span class="note" style="color:var(--sky)">${CONFIG.reelVideo?'':'Placeholder reel'}</span><span>${CONFIG.reelVideo?'':'<button data-again>Play again</button> '}<button data-close>Close</button></span></div>`; d.showModal(); if(!CONFIG.reelVideo) playStills(); }
+function playStills(){ clearInterval(tm); const f=$$('#reel figure'); let i=0; const show=()=>f.forEach((x,j)=>x.classList.toggle('on',j===i)); show(); tm=setInterval(()=>{ if(i===f.length-1){clearInterval(tm);return} i++; show(); },3200); }
+$('#reel').addEventListener('close',()=>{clearInterval(tm);$('#reel').innerHTML=''}); $('#reel').addEventListener('click',e=>{if(e.target.id==='reel')e.target.close()});
+
+route();
+})();
