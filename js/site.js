@@ -46,7 +46,7 @@ const quote = q => `<figure><div class="face">${q.photo?`<img src="img/${q.photo
 
 const pages = {
 home: () => `
-<section class="hero"><div class="wrap"><div class="copy"><h1>Communications, design and film for organisations with a purpose</h1><p class="lead">Openfield Advisors turns research, programmes and big ideas into campaigns, publications, films and websites that people understand and act on.</p><div class="btns"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="#work">See our work</a></div></div>${sun('hero',true)}</div></section>
+<section class="hero"><div class="wrap"><div class="copy"><h1>Communications, design and film for organisations with a purpose</h1><p class="lead">Openfield Advisors turns research, programmes and big ideas into campaigns, publications, films and websites that people understand and act on.</p><div class="btns"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="#work">See our portfolio</a></div></div>${sun('hero',true)}</div></section>
 <section class="band" style="padding-block:clamp(44px,5vw,72px)"><div class="wrap trio">
  <div><span class="peb">${ic('team')}</span><div><h3>One joined-up team</h3><p class="muted">Strategy, design, film and web work from one brief.</p></div></div>
  <div><span class="peb">${ic('flex')}</span><div><h3>Sized to your project</h3><p class="muted">A single infographic or a year of campaigns.</p></div></div>
@@ -54,11 +54,7 @@ home: () => `
 <section class="band pale"><div class="wrap two"><div class="photo">${im('story','Two colleagues reading through printed drafts')}</div><div class="stack"><h2>Good work often goes unseen. We fix that.</h2><p class="lead">Reports go unread. Results stay in spreadsheets. Strong programmes lose funding because nobody could explain them quickly.</p><p>We are a full-service communications and marketing agency. We find the story inside the detail, then give it the shape it needs: a policy brief, a three-minute film, a website or a campaign that runs in several countries.</p><a class="btn line" href="#about">About the agency</a></div></div></section>
 <section id="svc"><div class="mid"><div class="wrap band" style="padding-bottom:clamp(36px,4vw,56px)"><div class="head" style="margin:0"><h2>Ten services, one team</h2><p class="muted">Use one or combine several. Each service has its own page with what you receive.</p></div></div></div>
  <div class="check">${PILLARS.map((p,i)=>`<div class="ph">${im(p.img)}</div><div class="tile ${['azure','sky','sunny','mid'][i]}"><h3>${p.name}</h3><p>${p.text}</p><ul>${SERVICES.filter(s=>s.pillar===p.id).map(s=>`<li><a href="#${s.id}">${s.name}</a></li>`).join('')}</ul></div>`).join('')}</div></section>
-<section class="band mid"><div class="wrap"><div class="two"><div class="fan">${cover(3)}${cover(2)}${cover(0)}</div><div class="stack"><h2>Reports that get read</h2><p class="lead">Annual reports, policy briefs and research, edited and designed so a busy reader finds the point in seconds.</p><p class="muted">We structure the content, draw the charts, set the pages and deliver print-ready and accessible digital versions.</p><a class="btn" href="#graphic-design">Publication design</a></div></div>
- <div class="head" style="margin:clamp(48px,6vw,84px) 0 20px"><h3>Cover designs</h3><div class="arrows"><button data-rail="-1" aria-label="Previous covers">${arrow(-1)}</button><button data-rail="1" aria-label="Next covers">${arrow(1)}</button></div></div>
- <div class="rail" tabindex="0" aria-label="Cover designs">${COVERS.map((c,i)=>`<div>${cover(i)}<p>${c[0]}</p></div>`).join('')}</div><p class="note">Sample covers, drawn for this site.</p></div></section>
 <section class="band sky"><div class="wrap two"><div><h2>What do you need?</h2><p class="lead" style="margin-top:16px">Tick what applies. We will carry it into your brief.</p>${needs()}<div class="btns" style="align-items:center"><a class="btn" href="#contact" id="briefBtn">Continue to your brief</a><span id="briefN" role="status"></span></div></div><div class="jar">${im('brief','Hand sketching a plan in a notebook during a meeting','fill')}</div></div></section>
-<section class="band"><div class="wrap"><div class="head"><h2>Selected work</h2><div class="filters" data-filters>${filterBtns()}</div></div><div class="work mix" id="workGrid">${PROJECTS.slice(0,6).map(card).join('')}</div><div class="btns" style="margin-top:44px;align-items:center;justify-content:space-between"><a class="btn line" href="#work">All projects</a><p class="note">Sample projects, to be replaced with real case studies.</p></div></div></section>
 <section class="film">${im('film')}<div class="wrap"><div class="stack"><h2>Film and animation, from script to final cut</h2><p class="lead">Interviews, event films, explainers and short edits for social, with subtitles in the languages you need.</p><a class="txt" href="#video-editing">How we make films</a></div><button class="play" data-reel aria-label="Play the showreel">${tri}</button></div></section>
 <section class="band sky"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>
 <section class="band mid"><div class="wrap"><div class="head"><h2>How a project runs</h2><p class="muted">Four stages, with dates agreed before we start.</p></div>${steps()}</div></section>
@@ -78,7 +74,7 @@ services: () => `${inner('Services','Ten specialisms in four groups. Choose one,
 <div>${PILLARS.map((p,i)=>`<section class="srow"><div class="ph">${im(p.img)}</div><div class="tile ${['azure','sky','sunny','mid'][i]}"><h2>${p.name}</h2><p style="font-size:18px">${p.text}</p><ul>${SERVICES.filter(s=>s.pillar===p.id).map(s=>`<li><a href="#${s.id}">${s.name}</a></li>`).join('')}</ul></div></section>`).join('')}</div>
 <section class="band"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>${cta()}`,
 
-work: () => `${inner('Our work','Campaigns, identities, publications, films and websites.','svcMotion')}
+work: () => `${inner('Portfolio','Campaigns, identities, publications, films and websites.','svcMotion')}
 <section class="band"><div class="wrap"><div class="head"><div class="filters" data-filters>${filterBtns()}</div><p class="note">Sample projects, to be replaced with real case studies.</p></div><div class="work" id="workGrid" data-all>${PROJECTS.map(card).join('')}</div></div></section>${cta()}`,
 
 insights: () => `${inner('Insights','Short, practical reads on communicating work that matters.','brief')}
@@ -104,7 +100,7 @@ const service = s => `${inner(s.name,s.short,SERVICE_IMG[s.id],'<a class="crumb"
 ${(r=>r.length?`<section class="band pale"><div class="wrap"><div class="head"><h2>Related work</h2><p class="note">Sample projects.</p></div><div class="work">${r.slice(0,3).map(card).join('')}</div></div></section>`:'')(PROJECTS.filter(p=>p.svc.includes(s.id)))}
 <section class="band"><div class="wrap"><h2 style="font-size:30px;margin-bottom:20px">Goes well with</h2><div class="chips">${SERVICES.filter(x=>x.id!==s.id).map(x=>`<a href="#${x.id}">${x.name}</a>`).join('')}</div></div></section>${cta()}`;
 
-const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];return `<section class="mid" style="padding-block:56px 0"><div class="wrap"><a class="crumb" href="#work">All work</a><h1>${p.t}</h1><p class="lead muted" style="margin:18px 0 40px">${p.d}</p><div class="bigart">${art(p)}</div></div></section>
+const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];return `<section class="mid" style="padding-block:56px 0"><div class="wrap"><a class="crumb" href="#work">Portfolio</a><h1>${p.t}</h1><p class="lead muted" style="margin:18px 0 40px">${p.d}</p><div class="bigart">${art(p)}</div></div></section>
 <section class="band"><div class="wrap"><div class="facts"><div><h3>The challenge</h3><p>${p.ch}</p></div><div><h3>What we did</h3><p>${p.ap}</p></div><div><h3>The result</h3><p>${p.out}</p></div></div><p class="note" style="margin-top:36px">Sample case study for ${p.sector.replace('&','and').toLowerCase()}, to be replaced with a real one.</p></div></section>
 <section class="band pale"><div class="wrap two" style="align-items:start"><div><h2 style="font-size:30px;margin-bottom:14px">Delivered</h2><ul class="ticks">${p.del.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><h2 style="font-size:30px;margin-bottom:20px">Services used</h2><div class="chips">${p.svc.map(id=>`<a style="background:#fff" href="#${id}">${svcOf(id).name}</a>`).join('')}</div></div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Next project</h2></div><div class="work next">${card(n)}</div></div></section>${cta()}`};
@@ -112,19 +108,25 @@ const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];
 const article = (p,i) => `${inner(p.t,p.ex,POST_IMG[i],'<a class="crumb" href="#insights">All articles</a>')}<section class="band"><div class="wrap two" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"><article class="prose">${p.more.map(t=>`<p>${t}</p>`).join('')}</article><aside class="plist"><h2 style="font-size:30px;margin-bottom:20px">Read next</h2>${[1,2,3].map(d=>(i+d)%POSTS.length).map(j=>`<a href="#${slug(POSTS[j].t)}">${im(POST_IMG[j])}<div><span>${POSTS[j].cat}</span><h3>${POSTS[j].t}</h3></div></a>`).join('')}</aside></div></section>${cta()}`;
 
 /* Router */
-const app=$('#app'), NAV=[["about","About"],["services","Services"],["work","Work"],["insights","Insights"],["faq","FAQ"]];
-$('#nav').innerHTML = NAV.map(([h,t])=>h==='services'?`<div class="dd"><a href="#services">Services</a><button aria-expanded="false" aria-label="Show all services"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l5 5 5-5"/></svg></button><div>${SERVICES.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('')}</div></div>`:`<a href="#${h}">${t}</a>`).join('')+'<a class="btn" href="#contact">Start a project</a>';
+const app=$('#app'), NAV=[["about","About"],["services","Services"],["work","Portfolio"],["insights","Insights"],["faq","FAQ"]];
+const drop = (h,t,label,cls,body) => `<div class="dd"><a href="#${h}">${t}</a><button aria-expanded="false" aria-label="${label}"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l5 5 5-5"/></svg></button><div class="${cls}">${body}</div></div>`;
+const menus = {
+ services: t => drop('services',t,'Show all services','',SERVICES.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('')),
+ work: t => drop('work',t,'Show selected projects','pf',PROJECTS.slice(0,6).map(p=>`<a href="#${p.id}"><span class="th" aria-hidden="true">${art(p)}</span><span><b>${p.t}</b><small>${CATS[p.cat]}</small></span></a>`).join('')+'<a class="all" href="#work">All projects</a>')
+};
+$('#nav').innerHTML = NAV.map(([h,t])=>menus[h]?menus[h](t):`<a href="#${h}">${t}</a>`).join('')+'<a class="btn" href="#contact">Start a project</a>';
+const closeDrops = keep => $$('.dd').forEach(d=>{ if(d===keep) return; d.classList.remove('open'); $('button',d).setAttribute('aria-expanded','false'); });
 $('#uMail').textContent=CONFIG.email; $('#uMail').href='mailto:'+CONFIG.email; $('#uHours').textContent=CONFIG.hours;
 const soc=Object.entries(CONFIG.social).filter(x=>x[1]);
 $('#foot').innerHTML=`<div class="wrap"><div class="fg"><div><a href="#home" class="logo" aria-label="Openfield Advisors, home"><img src="img/logo-footer.svg" width="369" height="107" alt="Openfield Advisors"></a><p style="color:var(--sky);max-width:34ch">Communications, design and film for organisations with a purpose.</p><form id="news" novalidate style="margin-top:28px"><label for="nMail" style="font-weight:600">Get new articles by email</label><div class="news"><input id="nMail" type="email" autocomplete="email" placeholder="you@organisation.org"><button class="btn">Subscribe</button></div><p id="nMsg" role="status" style="font-size:15px;margin-top:8px;color:var(--sky)"></p></form></div>
 <div><h3>Services</h3><ul>${PILLARS.map(p=>`<li><a href="#services">${p.name}</a></li>`).join('')}</ul></div><div><h3>Agency</h3><ul>${NAV.filter(n=>n[0]!=='services').map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="#contact">Contact</a></li></ul></div><div><h3>Contact</h3><ul><li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li><li>${CONFIG.phone}</li>${soc.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} Openfield Advisors</span><a href="#contact" style="color:inherit">Start a project</a></div></div>`;
 
-function closeNav(){ $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded','false'); $('.dd').classList.remove('open'); $('.dd>button').setAttribute('aria-expanded','false'); }
+function closeNav(){ $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded','false'); closeDrops(); }
 let first=true;
 function route(){
  const h=location.hash.slice(1)||'home'; if(h==='app'||h==='svc') return;
  let html,t; const s=svcOf(h), p=PROJECTS.find(x=>x.id===h), a=POSTS.findIndex(x=>slug(x.t)===h);
- if(pages[h]) html=pages[h](), t=h==='home'?'':h[0].toUpperCase()+h.slice(1); else if(s) html=service(s),t=s.name; else if(p) html=project(p),t=p.t; else if(a>=0) html=article(POSTS[a],a),t=POSTS[a].t; else html=pages.home(),t='';
+ if(pages[h]) html=pages[h](), t=h==='home'?'':h==='work'?'Portfolio':h[0].toUpperCase()+h.slice(1); else if(s) html=service(s),t=s.name; else if(p) html=project(p),t=p.t; else if(a>=0) html=article(POSTS[a],a),t=POSTS[a].t; else html=pages.home(),t='';
  app.innerHTML=html; document.title=t?`${t} | Openfield Advisors`:'Openfield Advisors'; closeNav();
  const cur=s?'services':p?'work':a>=0?'insights':h; $$('#nav a').forEach(l=>l.getAttribute('href')==='#'+cur?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
  if(!first){ scrollTo({top:0,behavior:'instant'}); app.focus({preventScroll:true}); } first=false; count();
@@ -138,7 +140,7 @@ document.addEventListener('click',e=>{
  if(f){ const g=$('#workGrid'), c=f.dataset.cat; $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b===f)); const l=PROJECTS.filter(p=>!c||p.cat===c); g.innerHTML=('all' in g.dataset?l:l.slice(0,6)).map(card).join(''); }
  if(r){ const el=$('.rail'); el.scrollBy({left:r.dataset.rail*el.clientWidth*.7,behavior:'smooth'}); }
  if(t.closest('#burger')){ const o=$('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded',o); }
- const d=t.closest('.dd>button'); if(d){ const o=$('.dd').classList.toggle('open'); d.setAttribute('aria-expanded',o); } else if(!t.closest('.dd')) { $('.dd').classList.remove('open'); $('.dd>button').setAttribute('aria-expanded','false'); }
+ const d=t.closest('.dd>button'); if(d){ const w=d.parentNode; closeDrops(w); d.setAttribute('aria-expanded',w.classList.toggle('open')); } else if(!t.closest('.dd')) closeDrops();
  const l=t.closest('a[href^="#"]'); if(l&&l.getAttribute('href')==='#'+(location.hash.slice(1)||'home')){ closeNav(); scrollTo({top:0,behavior:'smooth'}); }
  if(t.closest('[data-reel]')) openReel(); if(t.closest('[data-close]')) $('#reel').close(); if(t.closest('[data-again]')) playStills();
  if(t.closest('#copyBrief')) navigator.clipboard.writeText($('#briefText').textContent).then(()=>t.textContent='Copied',()=>t.textContent='Select the text to copy it');
