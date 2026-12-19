@@ -8,7 +8,7 @@ const CONFIG = {
   hours: "Monday to Friday, 9:00 to 18:00",
   place: "Working remotely and on site, worldwide",
   formEndpoint: "https://formspree.io/f/xrpkaydl",                     // e.g. a Formspree URL. Empty = visitors copy their brief instead
-  newsletterEndpoint: "",
+  newsletterEndpoint: "https://formspree.io/f/mvkrblnk",
   // full profile addresses, e.g. "https://www.instagram.com/yourname/". An empty one shows its icon without a link
   social: { Instagram: "", X: "", Facebook: "", LinkedIn: "" },
   reelVideo: ""                         // e.g. "img/reel.mp4". Empty = the stills reel plays
