@@ -10,7 +10,7 @@ const CONFIG = {
   formEndpoint: "https://formspree.io/f/xrpkaydl",                     // e.g. a Formspree URL. Empty = visitors copy their brief instead
   newsletterEndpoint: "https://formspree.io/f/mvkrblnk",
   // full profile addresses, e.g. "https://www.instagram.com/yourname/". An empty one shows its icon without a link
-  social: { Instagram: "", X: "", Facebook: "", LinkedIn: "" },
+  social: { Instagram: "https://www.instagram.com/openfieldadv/", X: "https://x.com/openfieldadv", Facebook: "", LinkedIn: "http://linkedin.com/company/openfield-advisors" },
   reelVideo: ""                         // e.g. "img/reel.mp4". Empty = the stills reel plays
 };
 
