@@ -111,6 +111,16 @@ const article = (p,i) => `${inner(p.t,p.ex,POST_IMG[i],'<a class="crumb" href="#
 
 /* Router */
 const app=$('#app'), NAV=[["about","About"],["services","Services"],["work","Portfolio"],["insights","Insights"],["faq","FAQ"]];
+const SEO={
+ home:['Openfield Advisors | Communications, Design & Film','Communications, design and film for organisations with a purpose.'],
+ about:['About Openfield Advisors | Communications Team','Meet the Openfield Advisors team: strategists, writers, designers, editors and developers working from one brief.'],
+ services:['Communications, Design & Film Services | Openfield Advisors','Explore Openfield Advisors services: strategy, advocacy, public relations, design, film, web, marketing and multimedia production.'],
+ work:['Portfolio | Openfield Advisors','Browse Openfield Advisors campaigns, identities, publications, films and websites for purpose-led organisations.'],
+ insights:['Insights | Openfield Advisors','Practical insights on advocacy, communication strategy, accessible design, animation, web and resource mobilization.'],
+ faq:['Frequently Asked Questions | Openfield Advisors','Answers about Openfield Advisors pricing, project scope, timelines, feedback and working together.'],
+ contact:['Start a Project | Openfield Advisors','Tell Openfield Advisors what you are working on and get an honest view of how we can help.']
+};
+const setMeta=(name,value)=>{let m=$(`meta[name="${name}"]`);if(!m){m=document.createElement('meta');m.name=name;document.head.append(m)}m.content=value};
 const drop = (h,t,label,cls,body) => `<div class="dd"><a href="#${h}">${t}</a><button aria-expanded="false" aria-label="${label}"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l5 5 5-5"/></svg></button><div class="${cls}">${body}</div></div>`;
 const menus = {
  services: t => drop('services',t,'Show all services','',SERVICES.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('')),
@@ -127,7 +137,7 @@ function route(){
  const h=location.hash.slice(1)||'home'; if(h==='app'||h==='svc') return;
  let html,t; const s=svcOf(h), p=PROJECTS.find(x=>x.id===h), a=POSTS.findIndex(x=>slug(x.t)===h);
  if(pages[h]) html=pages[h](), t=h==='home'?'':h==='work'?'Portfolio':h[0].toUpperCase()+h.slice(1); else if(s) html=service(s),t=s.name; else if(p) html=project(p),t=p.t; else if(a>=0) html=article(POSTS[a],a),t=POSTS[a].t; else html=pages.home(),t='';
- app.innerHTML=html; document.title=t?`${t} | Openfield Advisors`:'Openfield Advisors'; closeNav();
+ app.innerHTML=html; const meta=SEO[h]||SEO.home; document.title=meta[0]; setMeta('description',meta[1]); closeNav();
  const cur=s?'services':p?'work':a>=0?'insights':h; $$('#nav a').forEach(l=>l.getAttribute('href')==='#'+cur?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
  if(!first){ scrollTo({top:0,behavior:'instant'}); app.focus({preventScroll:true}); } first=false; count();
 }
