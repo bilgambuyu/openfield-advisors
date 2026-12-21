@@ -321,3 +321,25 @@ footer .social a,footer .social span{background:#ffffff1f}.social svg{width:21px
 @media(min-width:821px) and (max-width:1100px){.two>.sect{grid-template-columns:1fr 1fr}}
 /* Funding and production photo: keep the face in view in wide frames */
 img[src$="funding-meeting.jpg"]{object-position:50% 8%}
+
+/* Company profile band and pop-up */
+.kick{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin:0}
+.prof .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.prof .book{position:relative;width:100%;max-width:460px;aspect-ratio:1/1.05;justify-self:center}
+.prof .book img{position:absolute;width:60%;height:auto;box-shadow:0 26px 50px #0006}
+.prof .book img:first-child{left:36%;top:6%;transform:rotate(6deg)}
+.prof .book img:last-child{left:4%;top:2%;transform:rotate(-4deg)}
+@media(max-width:760px){.prof .wrap{grid-template-columns:1fr}.prof .book{max-width:320px}}
+#prof{border:0;padding:0;margin:auto;width:min(780px,92vw);max-height:92vh;overflow:auto;background:#fff;color:var(--ink)}
+#prof[open]{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+#prof::backdrop{background:#0d1024cc}
+#prof .pimg{background:var(--az);display:flex;align-items:center;justify-content:center;padding:36px}
+#prof .pimg img{width:100%;max-width:240px;height:auto;box-shadow:0 18px 40px #0006;transform:rotate(-3deg)}
+#prof .ptxt{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:center}
+#prof .ptxt p{margin:0}
+#prof .kick{color:var(--az)}
+#prof h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0}
+#prof .later{background:none;border:0;padding:0;min-height:44px;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer}
+#prof .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px #0002}
+@media(max-width:620px){#prof[open]{grid-template-columns:1fr}#prof .pimg{padding:22px}#prof .pimg img{max-width:130px}}
+@media(prefers-reduced-motion:no-preference){#prof[open]{animation:profIn .4s var(--ease)}@keyframes profIn{from{opacity:0;transform:translateY(16px)}}}

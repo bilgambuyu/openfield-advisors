@@ -14,6 +14,10 @@ const CONFIG = {
   reelVideo: ""                         // e.g. "img/reel.mp4". Empty = the stills reel plays
 };
 
+/* Company profile (brochure). file: the PDF in downloads/. popup: show it once to new visitors after delay seconds */
+const PROFILE = { file: "downloads/Openfield-Advisors-Company-Profile.pdf", cover: "profile-cover.jpg", inside: "profile-inside.jpg",
+  meta: "PDF, 12 pages, 2.7 MB", popup: true, delay: 4 };
+
 /* Page animations (js/motion.js). false switches them off */
 const MOTION = true;
 

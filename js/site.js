@@ -27,6 +27,7 @@ const tri = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 2
 
 /* Page heroes: a large photo running to the edge of the page */
 const sun = k => `<div class="hp">${im(k)}</div>`;
+const profile = () => `<section class="band mid prof"><div class="wrap"><div class="book" aria-hidden="true"><img src="img/${PROFILE.inside}" alt="" width="605" height="854" loading="lazy"><img src="img/${PROFILE.cover}" alt="" width="605" height="854" loading="lazy"></div><div class="stack"><p class="kick">Company profile</p><h2>Everything we do, in one brochure</h2><p class="lead">Our services, how a project runs and how to work with us, in 12 pages you can read, print or share with your team.</p><div class="btns"><a class="btn" href="${PROFILE.file}" download>Download the PDF</a></div><p class="note">${PROFILE.meta}</p></div></div></section>`;
 const cta = () => `<section class="cta"><div class="wrap"><div class="c"><h2>Tell us what you are working on</h2><p>A short description is enough. We will reply with questions, ideas and an honest view of whether we can help.</p><a class="btn" href="#contact">Start a project</a></div><div class="hp">${im('contact')}</div></div></section>`;
 const inner = (h,p,k,crumb='') => `<section class="ih"><div class="wrap"><div class="c">${crumb}<h1>${h}</h1><p class="lead">${p}</p></div>${sun(k)}</div></section>`;
 /* Project picture: the sample artwork, blurred, until the project has  image:"file.jpg"  in content.js */
@@ -62,7 +63,7 @@ home: () => `
 <section class="band mid"><div class="wrap"><div class="head"><h2>How a project runs</h2><p class="muted">Four stages, with dates agreed before we start.</p></div>${steps()}</div></section>
 <section class="band"><div class="wrap two" style="align-items:start"><div class="stack"><h2>Sectors we serve</h2><p class="lead muted">Subjects where accuracy matters, approvals take time and the audience is not always an expert.</p></div>${sectors()}</div></section>
 <section class="band pale"><div class="wrap"><div class="head"><h2>What clients say</h2></div><div class="quotes">${QUOTES.map(quote).join('')}</div><ul class="logos">${CLIENTS.map(c=>c.logo?`<li><img src="img/${c.logo}" alt="${c.name}" width="${c.width||120}" loading="lazy"></li>`:`<li class="blank">${ic(c.icon)}<span>${c.name}<br>logo here</span></li>`).join('')}</ul></div></section>
-<section class="band"><div class="wrap"><div class="head"><h2>Insights</h2><a class="txt" href="#insights">All articles</a></div><div class="posts"><a class="feat" href="#${slug(POSTS[5].t)}"><div><span>${POSTS[5].cat}</span><h3>${POSTS[5].t}</h3><p>${POSTS[5].ex}</p></div>${im(POST_IMG[5])}</a><div class="plist">${[0,2,3].map(i=>`<a href="#${slug(POSTS[i].t)}">${im(POST_IMG[i])}<div><span>${POSTS[i].cat}</span><h3>${POSTS[i].t}</h3></div></a>`).join('')}</div></div></div></section>
+${profile()}<section class="band"><div class="wrap"><div class="head"><h2>Insights</h2><a class="txt" href="#insights">All articles</a></div><div class="posts"><a class="feat" href="#${slug(POSTS[5].t)}"><div><span>${POSTS[5].cat}</span><h3>${POSTS[5].t}</h3><p>${POSTS[5].ex}</p></div>${im(POST_IMG[5])}</a><div class="plist">${[0,2,3].map(i=>`<a href="#${slug(POSTS[i].t)}">${im(POST_IMG[i])}<div><span>${POSTS[i].cat}</span><h3>${POSTS[i].t}</h3></div></a>`).join('')}</div></div></div></section>
 <section class="band pale"><div class="wrap two" style="align-items:start"><div class="stack"><h2>Questions people ask first</h2><a class="btn line" href="#faq">All questions</a></div><div>${faqs([FAQS[0].q[0],FAQS[0].q[1],FAQS[1].q[0],FAQS[2].q[0]])}</div></div></section>${cta()}`,
 
 about: () => `${inner('A team that cares whether people understand','Strategists, writers, designers, editors and developers, working from one brief.','team')}
@@ -70,7 +71,7 @@ about: () => `${inner('A team that cares whether people understand','Strategists
 <section class="band mid"><div class="wrap"><div class="head"><h2>How a project runs</h2></div>${steps()}</div></section>
 <section class="srow"><div class="ph">${im('expect','Two colleagues discussing a document by a window')}</div><div class="tile sky"><h2>What you can expect</h2><ul class="ticks" style="font-weight:400;font-size:17px">${["Senior people on your project from the first call to the last file","A written scope and price before anything starts","Plain language, in our emails as well as your report","Accessible design as standard, not as an extra","Files you own, in formats your team can edit"].map(t=>`<li>${t}</li>`).join('')}</ul></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>
-<section class="band pale"><div class="wrap two" style="align-items:start"><h2>Sectors we serve</h2>${sectors()}</div></section>${cta()}`,
+<section class="band pale"><div class="wrap two" style="align-items:start"><h2>Sectors we serve</h2>${sectors()}</div></section>${profile()}${cta()}`,
 
 services: () => `${inner('Services','Ten specialisms in four groups. Choose one, or let us put the right mix together.','svcStrategy')}
 <div>${PILLARS.map((p,i)=>`<section class="srow"><div class="ph">${im(p.img)}</div><div class="tile ${['azure','sky','sunny','mid'][i]}"><h2>${p.name}</h2><p style="font-size:18px">${p.text}</p><ul>${SERVICES.filter(s=>s.pillar===p.id).map(s=>`<li><a href="#${s.id}">${s.name}</a></li>`).join('')}</ul></div></section>`).join('')}</div>
@@ -129,7 +130,7 @@ const menus = {
 $('#nav').innerHTML = NAV.map(([h,t])=>menus[h]?menus[h](t):`<a href="#${h}">${t}</a>`).join('')+'<a class="btn" href="#contact">Start a project</a>';
 const closeDrops = keep => $$('.dd').forEach(d=>{ if(d===keep) return; d.classList.remove('open'); $('button',d).setAttribute('aria-expanded','false'); });
 $('#foot').innerHTML=`<div class="wrap"><div class="fg"><div><a href="#home" class="logo" aria-label="Openfield Advisors, home"><img src="img/logo-footer.svg" width="369" height="107" alt="Openfield Advisors"></a><p style="color:var(--sky);max-width:34ch">Communications, design and film for organisations with a purpose.</p><form id="news" ${CONFIG.newsletterEndpoint?`action="${CONFIG.newsletterEndpoint}"`:''} method="POST" novalidate style="margin-top:28px"><label for="nMail" style="font-weight:600">Get new articles by email</label><div class="news"><input id="nMail" name="email" type="email" autocomplete="email" placeholder="you@organisation.org"><button class="btn" type="submit">Subscribe</button></div><p id="nMsg" role="status" style="font-size:15px;margin-top:8px;color:var(--sky)"></p></form></div>
-<div><h3>Services</h3><ul>${PILLARS.map(p=>`<li><a href="#services">${p.name}</a></li>`).join('')}</ul></div><div><h3>Agency</h3><ul>${NAV.filter(n=>n[0]!=='services').map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="#contact">Contact</a></li></ul></div><div><h3>Contact</h3><ul><li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li><li>${CONFIG.phone}</li></ul>${socialLinks()}</div></div><div class="legal"><span>© ${new Date().getFullYear()} Openfield Advisors</span><a href="#contact" style="color:inherit">Start a project</a></div></div>`;
+<div><h3>Services</h3><ul>${PILLARS.map(p=>`<li><a href="#services">${p.name}</a></li>`).join('')}</ul></div><div><h3>Agency</h3><ul>${NAV.filter(n=>n[0]!=='services').map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="#contact">Contact</a></li><li><a href="${PROFILE.file}" download>Company profile (PDF)</a></li></ul></div><div><h3>Contact</h3><ul><li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li><li>${CONFIG.phone}</li></ul>${socialLinks()}</div></div><div class="legal"><span>© ${new Date().getFullYear()} Openfield Advisors</span><a href="#contact" style="color:inherit">Start a project</a></div></div>`;
 
 function closeNav(){ $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded','false'); closeDrops(); }
 let first=true;
@@ -182,4 +183,14 @@ function playStills(){ clearInterval(tm); const f=$$('#reel figure'); let i=0; c
 $('#reel').addEventListener('close',()=>{clearInterval(tm);$('#reel').innerHTML=''}); $('#reel').addEventListener('click',e=>{if(e.target.id==='reel')e.target.close()});
 
 route();
+
+/* Company profile pop-up: shown once to each new visitor */
+(()=>{ if(!PROFILE.popup) return; let seen; try{seen=localStorage.getItem('ofProfile')}catch{} if(seen) return;
+ const d=document.createElement('dialog'); d.id='prof'; d.setAttribute('aria-labelledby','profT');
+ d.innerHTML=`<button type="button" class="x" data-pclose aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pimg"><img src="img/${PROFILE.cover}" alt="Cover of the Openfield Advisors company profile" width="605" height="854"></div><div class="ptxt"><p class="kick">Company profile</p><h2 id="profT">Get to know us in 12 pages</h2><p>Our services, how a project runs and how to work with us. Read it now, or share it with your team.</p><a class="btn" href="${PROFILE.file}" download data-dl>Download the PDF</a><button type="button" class="later" data-pclose>Not now</button><p class="note">${PROFILE.meta}</p></div>`;
+ document.body.append(d);
+ d.addEventListener('close',()=>{try{localStorage.setItem('ofProfile','1')}catch{}});
+ d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('[data-pclose]')) d.close(); if(e.target.closest('[data-dl]')) setTimeout(()=>d.close(),400); });
+ setTimeout(()=>{ if(!document.querySelector('dialog[open]') && !/^#contact/.test(location.hash)) d.showModal(); }, PROFILE.delay*1000);
+})();
 })();
