@@ -5,7 +5,6 @@
 const CONFIG = {
   email: "hello@openfieldadvisors.com",
   phone: "+43 688 6469 7117",
-  hours: "Monday to Friday, 9:00 to 18:00",
   place: "Working remotely and on site, worldwide",
   formEndpoint: "https://formspree.io/f/xrpkaydl",                     // e.g. a Formspree URL. Empty = visitors copy their brief instead
   newsletterEndpoint: "https://formspree.io/f/mvkrblnk",

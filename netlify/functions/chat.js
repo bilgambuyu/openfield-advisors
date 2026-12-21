@@ -21,7 +21,7 @@ Openfield Advisors offers:
 
 How Openfield works: Listen, Plan, Make, Measure. Projects are quoted per project after an initial conversation. A written proposal includes a fixed price, schedule, agreed review rounds and deliverables. Single projects are welcome; retainers are optional. The team works with international organisations, NGOs, public bodies, foundations and responsible businesses, including clearance, multiple languages and accessibility in schedules.
 
-The site currently lists these contact details: email hello@openfieldadvisors.com, phone +43 688 6469 7117, hours Monday to Friday, 9:00 to 18:00, and location Working remotely and on site, worldwide. If asked for contact details, provide these exactly and encourage the visitor to use the site's contact form.`;
+The site currently lists these contact details: email hello@openfieldadvisors.com, phone +43 688 6469 7117, and location Working remotely and on site, worldwide. If asked for contact details, provide these exactly and encourage the visitor to use the site's contact form. Do not invent or state business hours.`;
 
 const json = (status, body) => ({ statusCode: status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(body) });
 

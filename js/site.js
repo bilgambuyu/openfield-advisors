@@ -93,7 +93,7 @@ contact: () => `${inner('Start a project','Tell us the basics. We will come back
 <label class="l">Organisation (optional)<input id="fOrg" name="organisation" autocomplete="organization"></label><label class="l">When do you need it?<select id="fWhen" name="timing"><option>No fixed date</option><option>Within a month</option><option>In one to three months</option><option>Later this year or next</option></select></label>
 <label class="l full">About the project<textarea id="fMsg" name="message" required placeholder="What is it, who is it for, and what should change as a result?"></textarea></label>
 <div class="full btns" style="align-items:center"><button class="btn" type="submit">Send brief</button><span class="err" id="fErr" role="alert"></span></div></form>
-<div class="ways3"><div class="photo" style="max-width:420px">${im('fundingGroup','Two colleagues talking at a meeting table')}</div><div><h3>Email</h3><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></div><div><h3>Phone</h3><p>${CONFIG.phone}<br><span class="muted">${CONFIG.hours}</span></p></div><div><h3>Where we work</h3><p>${CONFIG.place}</p></div><div><h3>Follow us</h3>${socialLinks()}</div></div></div></section>`
+<div class="ways3"><div class="photo" style="max-width:420px">${im('fundingGroup','Two colleagues talking at a meeting table')}</div><div><h3>Email</h3><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></div><div><h3>Phone</h3><p>${CONFIG.phone}</p></div><div><h3>Where we work</h3><p>${CONFIG.place}</p></div><div><h3>Follow us</h3>${socialLinks()}</div></div></div></section>`
 };
 
 function filterBtns(){return [['','All'],...PILLARS.map(p=>[p.id,p.name])].map(([id,n],i)=>`<button data-cat="${id}" aria-pressed="${!i}">${n}</button>`).join('')}
