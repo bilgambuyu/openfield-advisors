@@ -33,4 +33,4 @@ const ART = {
  "annual-report": ()=>`<rect width="800" height="600" fill="#e6e6ee"/>${inCover(3,70,150,.92,-11)}${inCover(2,470,90,.92,10)}${inCover(0,252,66,1.06,0)}`,
  "media-launch": ()=>`${pic('svcAdvocacy',0,0,800,600)}<g transform="rotate(-5 560 430)"><rect x="396" y="246" width="330" height="300" fill="#1b2140" opacity=".3"/><rect x="386" y="234" width="330" height="300" fill="#fff"/><rect x="386" y="234" width="330" height="70" fill="${C.sun}"/>${T(410,279,28,'Press release',C.mid)}${lines(410,336,282,9,'#c9cad9',20,7)}</g>`
 };
-const art = p => p.image ? `<img src="img/${p.image}" alt="${p.t}">` : `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.t}, sample visual">${ART[p.id]()}</svg>`;
+const art = p => p.image ? `<img src="img/${p.image}" alt="${p.t}"${p.pos?` style="object-position:${p.pos}"`:''}>` : `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.t}, sample visual">${ART[p.id]()}</svg>`;

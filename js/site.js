@@ -32,7 +32,9 @@ const cta = () => `<section class="cta"><div class="wrap"><div class="c"><h2>Tel
 const inner = (h,p,k,crumb='') => `<section class="ih"><div class="wrap"><div class="c">${crumb}<h1>${h}</h1><p class="lead">${p}</p></div>${sun(k)}</div></section>`;
 /* Project picture: the sample artwork, blurred, until the project has  image:"file.jpg"  in content.js */
 const shot = p => p.image ? art(p) : `<span class="soon"><span aria-hidden="true">${art(p)}</span><b>Image coming soon</b></span>`;
-const card = p => `<a href="#${p.id}"><div class="im">${shot(p)}</div><h3>${p.t}</h3><p>${CATS[p.cat]}</p></a>`;
+const VID_SRC = v => ({linkedin:`https://www.linkedin.com/embed/feed/update/urn:li:activity:${v.id}?compact=true`, youtube:`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`, vimeo:`https://player.vimeo.com/video/${v.id}?dnt=1`})[v.type];
+const hero = p => !p.video ? `<div class="bigart">${shot(p)}</div>` : p.video.type==='file' ? `<div class="pvid"><video src="img/${p.video.src}" poster="img/${p.image}" controls playsinline preload="metadata"></video></div>` : `<div class="pvid ${p.video.type}"><iframe src="${VID_SRC(p.video)}" title="${p.t}, video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+const card = p => `<a href="#${p.id}"><div class="im">${shot(p)}${p.video?'<span class="play" aria-label="Includes video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>':''}${p.real?'':'<span class="tagS">Sample</span>'}</div><h3>${p.t}</h3><p>${p.client&&p.real?p.client+' · ':''}${CATS[p.cat]}</p></a>`;
 const faqs = q => q.map(([a,b],i)=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
 const steps = () => `<ol class="steps">${[["Listen","We read what you have, talk to your team and agree what success looks like.",7],["Plan","One page: audiences, messages, formats, dates and budget.",16],["Make","Writers, designers, editors and developers work from the same brief.",26],["Measure","We report against the goals from step one, and tell you what to change.",37]].map(s=>`<li><svg viewBox="0 0 88 100" aria-hidden="true"><path d="M0 0H44V13H13V87H44V100H0Z" fill="#fff"/><path d="M51 0l${s[2]} ${s[2]*20/37}V${100-s[2]*8/37}L51 100z" fill="#ff9e6b"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>`;
 const sectors = () => `<ul class="sect">${SECTORS.map(s=>`<li>${ic(s[0])}${s[1]}</li>`).join('')}</ul>`;
@@ -78,7 +80,7 @@ services: () => `${inner('Services','Ten specialisms in four groups. Choose one,
 <section class="band"><div class="wrap"><div class="head"><h2>Three ways to work with us</h2></div>${ways()}</div></section>${cta()}`,
 
 work: () => `${inner('Portfolio','Campaigns, identities, publications, films and websites.','svcMotion')}
-<section class="band"><div class="wrap"><div class="head"><div class="filters" data-filters>${filterBtns()}</div><p class="note">Sample projects, to be replaced with real case studies.</p></div><div class="work" id="workGrid" data-all>${PROJECTS.map(card).join('')}</div></div></section>${cta()}`,
+<section class="band"><div class="wrap"><div class="head"><div class="filters" data-filters>${filterBtns()}</div></div><div class="work" id="workGrid" data-all>${PROJECTS.map(card).join('')}</div></div></section>${cta()}`,
 
 insights: () => `${inner('Insights','Short, practical reads on communicating work that matters.','brief')}
 <section class="band"><div class="wrap pgrid">${POSTS.map((p,i)=>`<a href="#${slug(p.t)}">${im(POST_IMG[i])}<span>${p.cat}</span><h3>${p.t}</h3><p>${p.ex}</p></a>`).join('')}</div></section>${cta()}`,
@@ -96,15 +98,15 @@ contact: () => `${inner('Start a project','Tell us the basics. We will come back
 <div class="ways3"><div class="photo" style="max-width:420px">${im('fundingGroup','Two colleagues talking at a meeting table')}</div><div><h3>Email</h3><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></div><div><h3>Phone</h3><p>${CONFIG.phone}</p></div><div><h3>Where we work</h3><p>${CONFIG.place}</p></div><div><h3>Follow us</h3>${socialLinks()}</div></div></div></section>`
 };
 
-function filterBtns(){return [['','All'],...PILLARS.map(p=>[p.id,p.name])].map(([id,n],i)=>`<button data-cat="${id}" aria-pressed="${!i}">${n}</button>`).join('')}
+function filterBtns(){const used=PILLARS.filter(p=>PROJECTS.some(x=>x.cat===p.id)); if(used.length<2) return ''; return [['','All'],...used.map(p=>[p.id,p.name])].map(([id,n],i)=>`<button data-cat="${id}" aria-pressed="${!i}">${n}</button>`).join('')}
 
 const service = s => `${inner(s.name,s.short,SERVICE_IMG[s.id],'<a class="crumb" href="#services">All services</a>')}
 <section class="band"><div class="wrap two" style="align-items:start"><div class="prose"><p>${s.intro}</p><p><a class="btn" href="#contact">Ask about this service</a></p></div><div><h2 style="font-size:30px;margin-bottom:14px">What we deliver</h2><ul class="deliv">${s.deliver.map(d=>`<li>${d}</li>`).join('')}</ul></div></div></section>
-${(r=>r.length?`<section class="band pale"><div class="wrap"><div class="head"><h2>Related work</h2><p class="note">Sample projects.</p></div><div class="work">${r.slice(0,3).map(card).join('')}</div></div></section>`:'')(PROJECTS.filter(p=>p.svc.includes(s.id)))}
+${(r=>r.length?`<section class="band pale"><div class="wrap"><div class="head"><h2>Related work</h2></div><div class="work">${r.slice(0,3).map(card).join('')}</div></div></section>`:'')(PROJECTS.filter(p=>p.svc.includes(s.id)))}
 <section class="band"><div class="wrap"><h2 style="font-size:30px;margin-bottom:20px">Goes well with</h2><div class="chips">${SERVICES.filter(x=>x.id!==s.id).map(x=>`<a href="#${x.id}">${x.name}</a>`).join('')}</div></div></section>${cta()}`;
 
-const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];return `<section class="mid" style="padding-block:56px 0"><div class="wrap"><a class="crumb" href="#work">Portfolio</a><h1>${p.t}</h1><p class="lead muted" style="margin:18px 0 40px">${p.d}</p><div class="bigart">${shot(p)}</div></div></section>
-<section class="band"><div class="wrap"><div class="facts"><div><h3>The challenge</h3><p>${p.ch}</p></div><div><h3>What we did</h3><p>${p.ap}</p></div><div><h3>The result</h3><p>${p.out}</p></div></div><p class="note" style="margin-top:36px">Sample case study for ${p.sector.replace('&','and').toLowerCase()}, to be replaced with a real one.</p></div></section>
+const project = p => {const n=PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];return `<section class="mid" style="padding-block:56px 0"><div class="wrap"><a class="crumb" href="#work">Portfolio</a><h1>${p.t}</h1>${p.real?`<p class="kick" style="margin-top:14px">${p.client}${p.by?` · Lead designer: ${p.by}`:''}</p>`:''}<p class="lead muted" style="margin:18px 0 40px">${p.d}</p>${hero(p)}${p.gallery?`<div class="pgal">${(p.video?[p.image,...p.gallery]:p.gallery).map((g,i)=>`<img src="img/${g}" alt="${p.t}, image ${i+1}" loading="lazy">`).join('')}</div>`:''}${p.video&&p.video.type==='linkedin'?`<p style="margin:16px 0 0;text-align:center"><a class="txt" href="https://www.linkedin.com/feed/update/urn:li:activity:${p.video.id}" target="_blank" rel="noopener">Watch on LinkedIn</a></p>`:''}${p.link?`<p style="margin:22px 0 0"><a class="txt" href="${p.link.href}" target="_blank" rel="noopener">${p.link.label}</a></p>`:''}</div></section>
+<section class="band"><div class="wrap"><div class="facts"><div><h3>The challenge</h3><p>${p.ch}</p></div><div><h3>What we did</h3><p>${p.ap}</p></div><div><h3>The result</h3><p>${p.out}</p></div></div>${p.real?'':`<p class="note" style="margin-top:36px">Sample case study for ${p.sector.replace('&','and').toLowerCase()}, to be replaced with a real one.</p>`}</div></section>
 <section class="band pale"><div class="wrap two" style="align-items:start"><div><h2 style="font-size:30px;margin-bottom:14px">Delivered</h2><ul class="ticks">${p.del.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><h2 style="font-size:30px;margin-bottom:20px">Services used</h2><div class="chips">${p.svc.map(id=>`<a style="background:#fff" href="#${id}">${svcOf(id).name}</a>`).join('')}</div></div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Next project</h2></div><div class="work next">${card(n)}</div></div></section>${cta()}`};
 
@@ -137,15 +139,18 @@ let first=true;
 function route(){
  const h=location.hash.slice(1)||'home'; if(h==='app'||h==='svc') return;
  let html,t; const s=svcOf(h), p=PROJECTS.find(x=>x.id===h), a=POSTS.findIndex(x=>slug(x.t)===h);
- if(pages[h]) html=pages[h](), t=h==='home'?'':h==='work'?'Portfolio':h[0].toUpperCase()+h.slice(1); else if(s) html=service(s),t=s.name; else if(p) html=project(p),t=p.t; else if(a>=0) html=article(POSTS[a],a),t=POSTS[a].t; else html=pages.home(),t='';
+ if(pages[h]) html=pages[h](), t=h==='home'?'':h==='work'?'Portfolio':h[0].toUpperCase()+h.slice(1); else if(s) html=service(s),t=s.name; else if(p) html=pages.work(),t=p.t; else if(a>=0) html=article(POSTS[a],a),t=POSTS[a].t; else html=pages.home(),t='';
  app.innerHTML=html; const meta=SEO[h]||SEO.home; document.title=meta[0]; setMeta('description',meta[1]); closeNav();
  const cur=s?'services':p?'work':a>=0?'insights':h; $$('#nav a').forEach(l=>l.getAttribute('href')==='#'+cur?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
  if(!first){ scrollTo({top:0,behavior:'instant'}); app.focus({preventScroll:true}); } first=false; count();
+ if(p) openProject(p);
 }
 function count(){ const b=$('#briefN'); if(b) b.textContent=picked.size?`${picked.size} selected`:''; }
 addEventListener('hashchange',route);
 
 document.addEventListener('click',e=>{
+ const pl=e.target.closest('a[href^="#"]'), pp=pl&&PROJECTS.find(x=>'#'+x.id===pl.getAttribute('href'));
+ if(pp&&!e.target.closest('#pm')){ e.preventDefault(); closeNav(); openProject(pp); return; }
  const t=e.target, f=t.closest('[data-cat]'), r=t.closest('[data-rail]');
  if(t.closest('#skip')){e.preventDefault();app.focus();}
  if(f){ const g=$('#workGrid'), c=f.dataset.cat; $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b===f)); const l=PROJECTS.filter(p=>!c||p.cat===c); g.innerHTML=('all' in g.dataset?l:l.slice(0,6)).map(card).join(''); }
@@ -181,6 +186,38 @@ let tm; const REEL=[["svcStrategy","It starts with listening"],["svcMotion","The
 function openReel(){ const d=$('#reel'); d.innerHTML=`<div class="stage">${CONFIG.reelVideo?`<video src="${CONFIG.reelVideo}" controls autoplay playsinline></video>`:REEL.map(r=>`<figure>${im(r[0])}<figcaption>${r[1]}</figcaption></figure>`).join('')}</div><div class="ctl"><span class="note" style="color:var(--sky)">${CONFIG.reelVideo?'':'Placeholder reel'}</span><span>${CONFIG.reelVideo?'':'<button data-again>Play again</button> '}<button data-close>Close</button></span></div>`; d.showModal(); if(!CONFIG.reelVideo) playStills(); }
 function playStills(){ clearInterval(tm); const f=$$('#reel figure'); let i=0; const show=()=>f.forEach((x,j)=>x.classList.toggle('on',j===i)); show(); tm=setInterval(()=>{ if(i===f.length-1){clearInterval(tm);return} i++; show(); },3200); }
 $('#reel').addEventListener('close',()=>{clearInterval(tm);$('#reel').innerHTML=''}); $('#reel').addEventListener('click',e=>{if(e.target.id==='reel')e.target.close()});
+
+
+/* Project pop-up: hero (video, or the main image), description and a website link. Behance links are never shown. */
+const okLink=u=>u&&!/behance\.net/i.test(u);
+function openProject(p){
+ let d=$('#pm'); if(!d){ d=document.createElement('dialog'); d.id='pm'; d.setAttribute('aria-labelledby','pmT'); document.body.append(d);
+  d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('[data-pmclose]')) d.close(); const th=e.target.closest('[data-pmi]'); if(th) pmShow(d,+th.dataset.pmi); const st=e.target.closest('[data-pmstep]'); if(st) pmShow(d,d._i+ +st.dataset.pmstep); });
+  d.addEventListener('keydown',e=>{ if(!d._items||d._items.length<2||/INPUT|TEXTAREA/.test(e.target.tagName)) return; if(e.key==='ArrowRight'){e.preventDefault();pmShow(d,d._i+1)} if(e.key==='ArrowLeft'){e.preventDefault();pmShow(d,d._i-1)} });
+  d.addEventListener('close',()=>{ if(d.open) return; d.innerHTML=''; if(PROJECTS.some(x=>'#'+x.id===location.hash)) history.replaceState(null,'','#work'); document.title=(SEO.work||SEO.home)[0]; }); }
+ const imgs=p.real?[p.image,...(p.gallery||[])]:[];
+ const items=p.real?(p.video?['video',...imgs]:imgs):[];
+ const heroHtml=p.real?'':`<div class="pmimg art">${shot(p)}</div>`;
+ const sec=[['The challenge',p.ch],['Our approach',p.ap],['The result',p.out]].filter(x=>x[1]);
+ const links=[]; if(p.link&&okLink(p.link.href)) links.push(`<a class="btn" href="${p.link.href}" target="_blank" rel="noopener">${p.link.label||'Visit the website'}</a>`);
+ if(p.video&&p.video.type==='linkedin') links.push(`<a class="txt" href="https://www.linkedin.com/feed/update/urn:li:activity:${p.video.id}" target="_blank" rel="noopener">Video not playing? Watch it on LinkedIn</a>`);
+ d.innerHTML=`<button type="button" class="x" data-pmclose aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="pmhero"><div id="pmStage">${heroHtml}</div>${items.length>1?`<button type="button" class="pmnav prev" data-pmstep="-1" aria-label="Previous image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pmnav next" data-pmstep="1" aria-label="Next image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pmcount" aria-live="polite"></span>`:''}</div>
+ ${items.length>1?`<div class="pmthumbs">${items.map((g,i)=>`<button type="button" data-pmi="${i}" aria-pressed="${i===0}" aria-label="${g==='video'?'Play the video':`Show image ${p.video?i:i+1}`}"${g==='video'?' class="isvid"':''}><img src="img/${g==='video'?p.image:g}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+ <div class="pmtxt"><p class="kick">${p.label||CATS[p.cat]}</p><h2 id="pmT">${p.t}</h2>${p.real?`<p class="pmby">${p.client}${p.by?` · Lead designer: ${p.by}`:''}</p>`:'<p class="pmby">Sample project, to be replaced with a real case study</p>'}
+ <p class="lead">${p.d}</p>${sec.length?`<div class="pmsec">${sec.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`:''}
+ ${links.length?`<div class="pmlinks">${links.join('')}</div>`:''}</div>`;
+ document.title=`${p.t} | Openfield Advisors`;
+ d._items=items; d._p=p; if(items.length) pmShow(d,0);
+ if(!d.open) d.showModal(); d.scrollTop=0;
+}
+function pmShow(d,i){
+ const items=d._items, p=d._p, n=items.length; if(!n) return; i=(i+n)%n; d._i=i;
+ const it=items[i], st=$('#pmStage',d);
+ st.innerHTML=it==='video'?hero(p):`<div class="pmimg" id="pmHero"><img src="img/${it}" alt="${p.t}${n>1?`, image ${p.video?i:i+1}`:''}"></div>`;
+ $$('[data-pmi]',d).forEach(b=>{ const on=+b.dataset.pmi===i; b.setAttribute('aria-pressed',on); if(on) b.scrollIntoView({block:'nearest',inline:'nearest'}); });
+ const c=$('.pmcount',d); if(c) c.textContent=`${i+1} / ${n}`;
+}
 
 route();
 
