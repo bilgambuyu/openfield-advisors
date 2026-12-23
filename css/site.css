@@ -373,7 +373,7 @@ img[src$="funding-meeting.jpg"]{object-position:50% 8%}
 #pm .pmnav:focus-visible{outline:3px solid var(--az);outline-offset:2px}
 #pm .pmnav.prev{left:12px}
 #pm .pmnav.next{right:12px}
-#pm .pmcount{position:absolute;right:12px;bottom:12px;padding:4px 10px;border-radius:99px;background:#1b2140cc;color:#fff;font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none}
+#pm .pmcount{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:99px;background:#1b2140cc;color:#fff;font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none}
 #pm .pmthumbs button.isvid{position:relative}
 #pm .pmthumbs button.isvid::after{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:#1b2140cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat}
 #pm .pmimg.art>*{width:100%;height:100%}

@@ -98,7 +98,7 @@ const SERVICES = [
 /* Project video (shown as the hero on the project page):
    video:{type:"linkedin", id:"<post number>"}  or  {type:"youtube", id:"<video id>"}  or  {type:"vimeo", id:"<number>"}  or  {type:"file", src:"work/film.mp4"} */
 const PROJECTS = [
- {id:"cop29-explainer", real:true, by:"Vignesh N", video:{type:"linkedin", id:"7209893911689842689"}, image:"work/cop29-1.jpg", gallery:["work/cop29-2.jpg","work/cop29-3.jpg","work/cop29-4.jpg","work/cop29-5.jpg","work/cop29-6.jpg","work/cop29-7.jpg","work/cop29-8.jpg"], cat:"creative", label:"Motion Design · Explainer", t:"COP29 explainer animation",
+ {id:"cop29-explainer", real:true, by:"Vignesh N", video:{type:"file", src:"work/cop29.mp4"}, image:"work/cop29-1.jpg", gallery:["work/cop29-2.jpg","work/cop29-3.jpg","work/cop29-4.jpg","work/cop29-5.jpg","work/cop29-6.jpg","work/cop29-7.jpg","work/cop29-8.jpg"], cat:"creative", label:"Motion Design · Explainer", t:"COP29 explainer animation",
   client:"Sustainability Economics News", d:"An animated explainer on the agenda of COP29 in Baku, made for a sustainability news platform.", sector:"Climate & Environment",
   svc:["motion-design","video-editing"], del:["Concept & storyboard","Design frames","2D animation","Compositing","Sound design"],
   ch:"Sustainability Economics News wanted short films for key sustainability dates, to build its standing as a thought leader, bring more visitors to its website and explain the agenda to younger audiences.",
@@ -122,13 +122,13 @@ const PROJECTS = [
   ch:"Balaji Estates needed a brochure to present Agasthya Avenue, a new residential layout, to future buyers.",
   ap:"We built the brochure around large photography and short text panels covering the location, the entrance, the amenities, the club house and the plot layout.",
   out:"An image-led brochure that walks buyers through the project, from its setting to the layout plan."},
- {id:"pencil-3d", real:true, by:"Vignesh N", video:{type:"linkedin", id:"7311284291924082689"}, image:"work/pencil-1.jpg", gallery:["work/pencil-2.jpg","work/pencil-3.jpg","work/pencil-4.jpg","work/pencil-5.jpg"], cat:"creative", label:"Motion Design · 3D", t:"Pencil",
+ {id:"pencil-3d", real:true, by:"Vignesh N", video:{type:"file", src:"work/pencil.mp4"}, image:"work/pencil-1.jpg", gallery:["work/pencil-2.jpg","work/pencil-3.jpg","work/pencil-4.jpg","work/pencil-5.jpg"], cat:"creative", label:"Motion Design · 3D", t:"Pencil",
   client:"Studio project", d:"A self-initiated 3D piece where hand-sketched lines and rendered objects meet.", sector:"Studio project",
   svc:["motion-design"], del:["Storyboard","3D modelling in Blender","Lighting & rendering","Final animation"],
   ch:"A studio project with no client brief: explore how a hand-drawn look can live inside a 3D scene.",
   ap:"We storyboarded the piece, then modelled, lit and rendered every shot in Blender, mixing sketched outlines with soft studio light.",
   out:"A short 3D animation and a set of stills that show a style we can bring to explainers and brand films."},
- {id:"icon-motion-study", real:true, by:"Vignesh N", video:{type:"linkedin", id:"7305294734007115777"}, image:"work/icon-study-1.jpg", gallery:["work/icon-study-2.jpg","work/icon-study-3.jpg","work/icon-study-4.jpg"], cat:"creative", label:"Motion Design · 3D", t:"3D icon animation study",
+ {id:"icon-motion-study", real:true, by:"Vignesh N", video:{type:"file", src:"work/icon-study.mp4"}, image:"work/icon-study-1.jpg", gallery:["work/icon-study-2.jpg","work/icon-study-3.jpg","work/icon-study-4.jpg"], cat:"creative", label:"Motion Design · 3D", t:"3D icon animation study",
   client:"Studio project", d:"A study recreating the motion style of Microsoft's icon launch, built with procedural 3D.", sector:"Studio project",
   svc:["motion-design"], del:["Procedural 3D models","Procedural animation","Texturing & lighting","Rendered sequences"],
   ch:"A self-initiated study, not commissioned by Microsoft: learn procedural modelling and animation by recreating a well-known piece of brand motion.",
@@ -304,3 +304,8 @@ const FAQS = [
 
 /* Sample projects (real:false) stay in the list above but are hidden from the site. */
 for(let i=PROJECTS.length-1;i>=0;i--) if(!PROJECTS[i].real) PROJECTS.splice(i,1);
+
+/* Portfolio order: client work first (international and climate work up front), studio pieces last.
+   Light and dark covers alternate so neighbouring cards stand apart. */
+const PORTFOLIO_ORDER = ["single-window-conference","cop29-explainer","artizenx-conference","opticon19-event","urbankisaan-packaging","innovate-tech-conference","sitcon-tourism-conference","agasthya-brochure","arcticxtreme-battery","medical-white-paper","icon-motion-study","pencil-3d"];
+PROJECTS.sort((a,b)=>{const i=PORTFOLIO_ORDER.indexOf(a.id),j=PORTFOLIO_ORDER.indexOf(b.id);return (i<0?99:i)-(j<0?99:j)});
